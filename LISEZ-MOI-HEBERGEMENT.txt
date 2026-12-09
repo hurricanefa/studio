@@ -1,0 +1,22 @@
+STUDIO CRÉATEURS HURRICANE FA – VERSION À HÉBERGER
+==================================================
+
+Ce dossier est un site complet (aucun serveur, aucune base de données) : il suffit de le mettre en ligne.
+
+OPTION SIMPLE : GITHUB PAGES (gratuit, lien du type https://TON-COMPTE.github.io/hurricane-studio/)
+1. Sur github.com : New repository > nom « hurricane-studio » > Public > Create repository.
+2. « uploading an existing file » : glisse TOUT le contenu de ce dossier (index.html, img, m, v).
+   Commit changes.
+3. Settings > Pages > Source : « Deploy from a branch » > branche main, dossier / (root) > Save.
+4. Une à deux minutes plus tard, le lien apparaît en haut de la page Pages.
+
+AUTRES OPTIONS GRATUITES
+- Netlify (app.netlify.com/drop) : glisse le dossier, puis renomme le site (ex. hurricanefa-studio.netlify.app).
+- Cloudflare Pages : Workers & Pages > Create > Pages > Upload assets.
+
+NOM DE DOMAINE PERSONNALISÉ
+Si tu as un domaine (ex. studio.hurricanefa.fr), GitHub Pages, Netlify et Cloudflare permettent de le relier
+dans leurs réglages « Custom domain ».
+
+Le téléchargement des packs et la fabrication des vidéos TikTok se font dans le navigateur du visiteur
+(Chrome ou Edge sur ordinateur pour les vidéos TikTok).
