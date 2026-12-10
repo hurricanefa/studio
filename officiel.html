@@ -56,7 +56,7 @@ button,input{font:inherit;color:inherit}
   <div class="hin">
     <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
     <h1>Espace créateurs officiels</h1>
-    <p>Ton pack « Créateur officiel » à ton nom, pour Twitch et TikTok. Choisis ton nom, entre le code d'accès donné sur le Discord, et télécharge.</p>
+    <p>Ton pack « Créateur officiel » à ton nom, pour Twitch et TikTok. Choisis ton nom, entre ton code personnel reçu en message privé, et télécharge.</p>
     <p style="font-size:15px"><a href="./" style="color:#fff;font-weight:700">← Retour au Studio (créateurs communautaires)</a></p>
   </div>
 </header>
@@ -107,8 +107,8 @@ button,input{font:inherit;color:inherit}
     <input id="find" autocomplete="off" spellcheck="false" placeholder="Rechercher ton nom…" aria-label="Rechercher ton nom" class="findbox">
     <div class="people" id="people" role="radiogroup" aria-label="Créateur officiel"></div>
     <input id="pseudo" type="hidden"><span id="cnt" hidden></span>
-    <label class="codel" for="code">Code d'accès créateur <small>(donné par le staff sur le Discord)</small></label>
-    <input id="code" class="findbox" autocomplete="off" spellcheck="false" placeholder="TEMPETE-XXXX">
+    <label class="codel" for="code">Ton code personnel <small>(envoyé en message privé par le staff)</small></label>
+    <input id="code" class="findbox" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX">
     <div class="codest" id="codest"></div>
   </section>
 
@@ -242,7 +242,7 @@ const clean = () => (input.value || "").replace(/[\u0000-\u001f<>"\\`]/g, "").tr
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]/gu, "_");
 const state = {model: "03_Bandeau", plat: "twitch", all: false, guideTab: 0};
 const PEOPLE = [{"n": "72_SNOW", "a": "img/cr/06_72-snow.webp"}, {"n": "ADEUXTV", "a": "img/cr/27_adeuxtv.webp"}, {"n": "Airks", "a": ""}, {"n": "Aly", "a": "img/cr/32_c32.webp"}, {"n": "BABELLE_TV", "a": "img/cr/01_babelle-tv.webp"}, {"n": "BAROZE", "a": "img/cr/20_baroze.webp"}, {"n": "BIG MO", "a": "img/cr/29_big-mo.webp"}, {"n": "BIZON", "a": "img/cr/19_bizon.webp"}, {"n": "Casawi", "a": ""}, {"n": "Creamybxl", "a": ""}, {"n": "Dae14z", "a": ""}, {"n": "Drag", "a": ""}, {"n": "dvmskr", "a": "img/cr/11_dvmskr.webp"}, {"n": "EXO", "a": "img/cr/17_c17.webp"}, {"n": "Fresh La Douille", "a": "img/cr/18_fresh-la-douille.webp"}, {"n": "GRIZZLY", "a": "img/cr/22_grizzly.webp"}, {"n": "HANA", "a": "img/cr/13_hana.webp"}, {"n": "IB", "a": "img/cr/05_ib.webp"}, {"n": "JK22X", "a": "img/cr/00_jk22x.webp"}, {"n": "Ju", "a": ""}, {"n": "Kaede", "a": "img/cr/31_kaede.webp"}, {"n": "Klr93000", "a": ""}, {"n": "Liegeois", "a": "img/cr/15_liegeois.webp"}, {"n": "LOSSA HERE", "a": "img/cr/28_lossa-here.webp"}, {"n": "Mamad", "a": ""}, {"n": "Marwane13", "a": "img/cr/14_marwane13.webp"}, {"n": "MEDZO", "a": "img/cr/12_medzo.webp"}, {"n": "Mhz", "a": ""}, {"n": "Mko93z", "a": ""}, {"n": "MKZ", "a": "img/cr/10_mkz.webp"}, {"n": "Mto_13", "a": "img/cr/08_mto-13.webp"}, {"n": "Neze", "a": ""}, {"n": "Pradaa", "a": ""}, {"n": "Rektaa", "a": "img/cr/07_rektaa.webp"}, {"n": "SERVAL", "a": "img/cr/24_serval.webp"}, {"n": "Shisui.", "a": "img/cr/09_shisui.webp"}, {"n": "Skrshop", "a": ""}, {"n": "SKZZ", "a": "img/cr/26_skzz.webp"}, {"n": "SULLY", "a": "img/cr/02_sully.webp"}, {"n": "Takamouns", "a": "img/cr/16_takamouns.webp"}, {"n": "tanji78", "a": "img/cr/30_tanji78.webp"}, {"n": "Trk", "a": ""}, {"n": "TRUNKS", "a": "img/cr/04_trunks.webp"}, {"n": "TWENTY2", "a": "img/cr/03_twenty2.webp"}, {"n": "VESTY", "a": "img/cr/23_vesty.webp"}, {"n": "Vinstaz", "a": "img/cr/21_vinstaz.webp"}, {"n": "virusrp", "a": "img/cr/25_virusrp.webp"}, {"n": "Yuna", "a": ""}];
-const CODE_HASH = "3a77b08c2f0c96477f77a26f4677d751268275eabfabcfcc39a9d915fd50db14";
+const CODE_HASHES = {"72_SNOW": "435424b7edac8473cfc7ad34c12aba5cde25b635f926280090a1392c01399ce3", "ADEUXTV": "48a28c0b54589c35b9ea0c0c763dee8933c7449c64fe54c96142e40751750d73", "Airks": "a508076736641f63ff59a99792900c186cc794c7ff525d517a9ba0c8b689ad44", "Aly": "9ebcb4792121686a060f5d42072a36fc7d5a54736042ac0aaf893fe38e02aa43", "BABELLE_TV": "a264d50af193724a6b92d6201ed51fb3ce10bd2212634a184c2f4660ca340be3", "BAROZE": "dc95b11839587e574bb2cb814b077bbe5214967c656497e62160b538ee2fcde3", "BIG MO": "60e2222aea2088a87cd0d43da0cc647b603ec927fff2ee81f4819211afd52c2a", "BIZON": "a6e500d3b55a12f78fd73cd624dc50074d7b41015d0ca0cd7fe71face89d1478", "Casawi": "346a2f9867a7d7670b2679d386ff8b1162d61d5eb4b7b2a75041a3199952599c", "Creamybxl": "21fd0d5ca9153a5900ae6c81f7db976d0faa91b66d0b95bb69ff621041ed01b6", "Dae14z": "6695e0019aa0137f6c5ee91c9e37b42f6191f488245ad3fb243ce05e5ffe93a1", "Drag": "e4a3a871c8049769e97c5c78cac4615a9ddc616ec99d95229f07113725d29fc4", "dvmskr": "4d1ea58a670cc8663a01ecf829f04b585a58d64b70373ea30f7a0df4c4768b2d", "EXO": "2a7858ff329faaf809c5cdaa93237b001dc7f1c0ba1164d67334aba71a0d5317", "Fresh La Douille": "d536b5a6ccd31e09af3ba9be5acbb62a894c66ef7dcb81e781e01762983ea078", "GRIZZLY": "647ec9e9c07b553657071ef22a347f921eddf7b9b2fd94b37b8b83f9885c639c", "HANA": "45a0c617df40f6408434c15cb32f217c17ba590c5707d2f45ccdc44c437650e8", "IB": "af9dd9ba3d737d712c42cc00c0ec6c2f43aa281bd0764fb8fcb4d6d9b0e8117c", "JK22X": "70ddc436248872eac850e16d875694c827b3c78eff55a2f3eaf271af8a1ecd4f", "Ju": "9bb3f0258a782452e16c8b8e47b79c3ce37560e0f55710bc6c67854d2aed7900", "Kaede": "97229e43481a0334613cca83e040d0db67adf8f9b08a37435508a1992c11fe48", "Klr93000": "ab0314cb90f3ea9b581e57abc3e88c85ed1ebe8eb947112267e3a788ff5f7fdb", "Liegeois": "1794a26d08f9b0926e88ea97c5df7fcfaaa2547c44c8d5b5d42e2d6f9963f335", "LOSSA HERE": "1f3dd3df07004bd21f55fa56da92007f3b8834463a16844fb172937b281369d1", "Mamad": "a056e965555002e22b9c856f1ea6445dae70d4bf7c799ab3a3a04cab21c37885", "Marwane13": "3ef7e519a649a1ab1479618375ec225f706cf9ff5683b473a4de71a924710b4c", "MEDZO": "ca69d8f79115c5902c98e1b274d7f25d26ee4bb9b072876e0dc0fd76fb10b6c2", "Mhz": "fd9ebcbc9a52f292cc86968ab525c8a6310b9f7ac53561b7f25d3f6461270d26", "Mko93z": "f40d6c432d31140759ad945d55378e6745964567216808542a5243417891a330", "MKZ": "a81716e62c45273cbb2b6f38ca9e48ebe6070014eedefdf5433882b0d1939ec7", "Mto_13": "51d6096d54e2b380007bc2545bc437e7e0ee3cd30b1029963d69c0306cce9161", "Neze": "b5439e51d0313dbdf348ee6dd943e5b045c8986bb3483adc36e09a6f4b0ed061", "Pradaa": "be46cebd2d01f0c54219a46f34262c49d9b3317dd92321582a2254647ad54c36", "Rektaa": "ae5bf01cce826714d5c14578116188540765e25579b9489ed62faf3c90e8ad94", "SERVAL": "b82dbc55709c092ea1e1371ffef388e8c9ab9649efb76715660a1e1ab18fd2ba", "Shisui.": "be346ee8bd14d5075fdec5fd5980e77ea7baa510382a83656e35adcdf33d2c78", "Skrshop": "0a2d1024b0db255655177b670c28e802fc4aecb168d4317340185f4c25eda3fd", "SKZZ": "3a0b59a2975c21ebc7c100babc4e5ad3e27ef5138cbed354d663c32a3732ef0e", "SULLY": "d9e745a68a7bb56745f1698f8a9e1759bf7e8964245ddd08bd2180035fcaf285", "Takamouns": "e3e2e376a2d316b4e8ef9691d2a8f4442bf23a510dd499820d0b8b2e9a177d1a", "tanji78": "6e7f23358310eed12be9b682cc017734741100e2bbd209229c023fb450d4192b", "Trk": "a1d3089fff464c18b589def4f7dbdba3b6f34070a319bdc97b351c992bb6d974", "TRUNKS": "de5b64a0c116d819556dab17539af97aabba90c109c8673c6e469f4106952bf6", "TWENTY2": "ffcf6268cda6a93ea4a7bdb76294f498bbd282dfdbce638b234a7cb6bbd3d766", "VESTY": "e620a81ae87cf192bed7b3b14e29b5f7582e8429355215df3e91c83c5e0b3241", "Vinstaz": "0f91c975e4d3b12e253a29836f5ada8662439f64d503629751523e398a90a82e", "virusrp": "321c6dc13119db1d32e7db6dcadbd9de26e614123e2a818ab549568ae2dbd757", "Yuna": "78a94366b4894b68f50624fd9039eafde0a92c83258cb99280184815c4370c4e"};
 let codeValid = false;
 async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 try { const v = localStorage.getItem("hfa-off-name"); if (v) input.value = v; const m = localStorage.getItem("hfa-model"); if (m && MODELS.some(x => x.id === m)) state.model = m; const p = localStorage.getItem("hfa-plat"); if (p === "tiktok" || p === "twitch") state.plat = p; } catch (e) {}
@@ -278,7 +278,7 @@ function refresh() {
   go.textContent = tt ? "Télécharger mon overlay TikTok" : "Télécharger mon overlay Twitch";
   go.disabled = !name || !codeValid;
   if (!name) say("Choisis ton nom à l'étape 1 pour pouvoir télécharger.");
-  else if (!codeValid) say("Entre le code d'accès créateur à l'étape 1.");
+  else if (!codeValid) say("Entre ton code personnel à l'étape 1.");
   else if (!status.dataset.keep) say(tt ? "La page va fabriquer ta vidéo en boucle à ton nom (environ 15 s par modèle). Garde la page ouverte." : "");
   renderGuide();
 }
@@ -312,9 +312,13 @@ $("#tabs").addEventListener("click", e => { const t = e.target.closest("[data-ta
 
 /* ---------- events ---------- */
 $("#find").addEventListener("input", drawPeople);
-$("#people").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; input.value = b.dataset.n; drawPeople(); input.dispatchEvent(new Event("input")); });
-$("#code").addEventListener("input", async () => { const v = $("#code").value.trim().toUpperCase(); codeValid = v.length >= 8 && (await sha(v)) === CODE_HASH;
-  const st = $("#codest"); st.className = "codest " + (v ? (codeValid ? "ok" : "bad") : ""); st.textContent = v ? (codeValid ? "Code valide ✓" : "Code incorrect") : ""; refresh(); });
+$("#people").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; input.value = b.dataset.n; drawPeople(); input.dispatchEvent(new Event("input")); checkCode(); });
+async function checkCode() { const v = $("#code").value.trim().toUpperCase(), n = input.value;
+  codeValid = !!n && v.length >= 9 && (await sha(n.toUpperCase() + "|" + v)) === CODE_HASHES[n];
+  const st = $("#codest"); st.className = "codest " + (v ? (codeValid ? "ok" : "bad") : "");
+  st.textContent = !v ? "" : !n ? "Choisis d'abord ton nom." : codeValid ? "Code valide ✓" : "Ce code ne correspond pas à " + n + ".";
+  refresh(); }
+$("#code").addEventListener("input", checkCode);
 let tm; input.addEventListener("input", () => { refresh(); clearTimeout(tm); tm = setTimeout(() => { loadPreview(); keep(); }, 500); });
 $("#mods").addEventListener("change", e => { state.model = e.target.value; loadPreview(); refresh(); keep(); });
 document.querySelectorAll("input[name=plat]").forEach(r => r.addEventListener("change", () => { state.plat = r.value; state.guideTab = 0; status.dataset.keep = ""; refresh(); keep(); }));
@@ -537,7 +541,7 @@ async function buildPack() {
 let downloads = null;
 go.addEventListener("click", async () => {
   const name = clean(); if (!name) { $("#find").focus(); return; }
-  if (!codeValid) { $("#code").focus(); say("Entre le code d'accès créateur à l'étape 1.", true); return; }
+  if (!codeValid) { $("#code").focus(); say("Entre ton code personnel à l'étape 1.", true); return; }
   if (!downloads) { say("Le téléchargement n'est pas disponible ici. Ouvre cette page dans Chrome ou Edge sur ordinateur.", true); return; }
   go.disabled = true; $("#dlbox").classList.add("busy"); $("#barFill").style.width = "0%"; status.dataset.keep = "1";
   try {
