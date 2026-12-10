@@ -62,56 +62,6 @@ button,input{font:inherit;color:inherit}
 </header>
 
 
-<style>
-.crew{max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,48px) max(5vw,16px) 8px;text-align:center}
-.crew h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase}
-.crew h2 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#25f4ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.crew .pitch{margin:10px auto 0;max-width:62ch;color:var(--ice);font-size:17px}
-.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px 0 8px}
-.stat{padding:10px 18px;border-radius:14px;background:rgba(15,22,38,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
-.stat b{display:block;font:800 26px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
-.stat span{font-size:13px;color:var(--muted)}
-.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:4px 0 26px}
-.cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;color:#fff;cursor:pointer;border:0;font-size:16px}
-.cta.p{background:linear-gradient(180deg,#4f8ff7,#2563eb);box-shadow:0 0 24px rgba(59,130,246,.45)}
-.cta.d{background:#5865F2;box-shadow:0 0 24px rgba(88,101,242,.45)}
-.cta:hover{transform:translateY(-2px)}
-.rail{position:relative;margin:0 calc(-1 * max(5vw,16px));-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cgrid{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:8px max(5vw,16px) 14px;cursor:grab;text-align:center}
-.cgrid::-webkit-scrollbar{display:none}
-.cgrid.drag{cursor:grabbing}
-.cgrid .cr{flex:0 0 156px}
-.railbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,15,23,.85);color:#fff;font-size:20px;cursor:pointer}
-.railbtn.l{left:max(2vw,8px)}.railbtn.r{right:max(2vw,8px)}
-@media(max-width:600px){.railbtn{display:none}}
-.cr{position:relative;padding:16px 10px 14px;border-radius:16px;background:rgba(15,22,38,.62);border:1px solid var(--line);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s}
-.cr:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.6);box-shadow:0 12px 34px rgba(37,99,235,.28)}
-.av{position:relative;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;padding:3px;background:conic-gradient(from var(--r,0deg),#3b82f6,#25f4ee,#a970ff,#3b82f6);animation:ring 6s linear infinite}
-@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes ring{to{--r:360deg}}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0b0f17;background:#0b0f17}
-.av .ok{position:absolute;right:2px;bottom:2px;width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(59,130,246,.9))}
-.cr b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
-.cr .role{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2)}
-.cr .lk{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cr .lk a{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.15)}
-.lk .twitch{background:#6441a5}.lk .tiktok{background:#111;border-color:#25f4ee}.lk .kick{background:#53fc18;color:#0b0f17}.lk .autre{background:#1f2937}
-.join{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;text-align:left;margin:14px auto 6px;max-width:980px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(169,112,255,.22));border:1px solid rgba(96,165,250,.45);backdrop-filter:blur(8px)}
-.join>div:first-child{flex:1 1 320px}
-.join h3{margin:0 0 4px;font:800 clamp(22px,2.6vw,28px)/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
-.join p{margin:0;color:var(--ice);font-size:15px}
-</style>
-<section class="crew rv" id="createurs" aria-labelledby="crewTitle">
-  <h2 id="crewTitle">Nos <em>créateurs officiels</em></h2>
-  <p class="pitch">Ils streament déjà la tempête chaque semaine. Des scènes RP folles, des communautés qui grandissent, des lives qui cartonnent : la prochaine tête ici, c'est peut-être toi.</p>
-  <div class="stats"><div class="stat"><b id="nCr">33</b><span>créateurs officiels</span></div><div class="stat"><b id="nTw">0</b><span>sur Twitch</span></div><div class="stat"><b id="nTt">0</b><span>sur TikTok</span></div></div>
-  <div class="rail"><button class="railbtn l" type="button" aria-label="Créateurs précédents">‹</button><div class="cgrid" id="cgrid" tabindex="0" aria-label="Créateurs officiels, défilement automatique"></div><button class="railbtn r" type="button" aria-label="Créateurs suivants">›</button></div>
-  <div class="join">
-    <div><h3>Toi aussi, lance ton live sur Hurricane FA</h3>
-    <p>Crée ton overlay à ton nom en une minute, streame sur le serveur, et rejoins le Discord pour devenir créateur officiel.</p></div>
-    <div class="ctas" style="margin:0"><button class="cta p" type="button" id="toStudio">Créer mon overlay</button><a class="cta d" href="https://discord.gg/Hurricanewrld" target="_blank" rel="noopener">Rejoindre le Discord</a></div>
-  </div>
-</section>
 
 <style>
 .main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start}
@@ -256,6 +206,57 @@ button,input{font:inherit;color:inherit}
   </div>
 </aside>
 </div>
+
+<style>
+.crew{max-width:1240px;margin:0 auto;padding:clamp(10px,2vw,24px) max(5vw,16px) 24px;text-align:center}
+.crew h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase}
+.crew h2 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#25f4ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crew .pitch{margin:10px auto 0;max-width:62ch;color:var(--ice);font-size:17px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px 0 8px}
+.stat{padding:10px 18px;border-radius:14px;background:rgba(15,22,38,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font:800 26px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+.stat span{font-size:13px;color:var(--muted)}
+.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:4px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;color:#fff;cursor:pointer;border:0;font-size:16px}
+.cta.p{background:linear-gradient(180deg,#4f8ff7,#2563eb);box-shadow:0 0 24px rgba(59,130,246,.45)}
+.cta.d{background:#5865F2;box-shadow:0 0 24px rgba(88,101,242,.45)}
+.cta:hover{transform:translateY(-2px)}
+.rail{position:relative;margin:0 calc(-1 * max(5vw,16px));-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cgrid{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:8px max(5vw,16px) 14px;cursor:grab;text-align:center}
+.cgrid::-webkit-scrollbar{display:none}
+.cgrid.drag{cursor:grabbing}
+.cgrid .cr{flex:0 0 156px}
+.railbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(11,15,23,.85);color:#fff;font-size:20px;cursor:pointer}
+.railbtn.l{left:max(2vw,8px)}.railbtn.r{right:max(2vw,8px)}
+@media(max-width:600px){.railbtn{display:none}}
+.cr{position:relative;padding:16px 10px 14px;border-radius:16px;background:rgba(15,22,38,.62);border:1px solid var(--line);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.cr:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.6);box-shadow:0 12px 34px rgba(37,99,235,.28)}
+.av{position:relative;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;padding:3px;background:conic-gradient(from var(--r,0deg),#3b82f6,#25f4ee,#a970ff,#3b82f6);animation:ring 6s linear infinite}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--r:360deg}}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0b0f17;background:#0b0f17}
+.av .ok{position:absolute;right:2px;bottom:2px;width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(59,130,246,.9))}
+.cr b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.cr .role{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2)}
+.cr .lk{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cr .lk a{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.15)}
+.lk .twitch{background:#6441a5}.lk .tiktok{background:#111;border-color:#25f4ee}.lk .kick{background:#53fc18;color:#0b0f17}.lk .autre{background:#1f2937}
+.join{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;text-align:left;margin:14px auto 6px;max-width:980px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(169,112,255,.22));border:1px solid rgba(96,165,250,.45);backdrop-filter:blur(8px)}
+.join>div:first-child{flex:1 1 320px}
+.join h3{margin:0 0 4px;font:800 clamp(22px,2.6vw,28px)/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.join p{margin:0;color:var(--ice);font-size:15px}
+</style>
+<section class="crew rv" id="createurs" aria-labelledby="crewTitle">
+  <h2 id="crewTitle">Nos <em>créateurs officiels</em></h2>
+  <p class="pitch">Ils streament déjà la tempête chaque semaine. Des scènes RP folles, des communautés qui grandissent, des lives qui cartonnent : la prochaine tête ici, c'est peut-être toi.</p>
+  <div class="stats"><div class="stat"><b id="nCr">33</b><span>créateurs officiels</span></div><div class="stat"><b id="nTw">0</b><span>sur Twitch</span></div><div class="stat"><b id="nTt">0</b><span>sur TikTok</span></div></div>
+  <div class="rail"><button class="railbtn l" type="button" aria-label="Créateurs précédents">‹</button><div class="cgrid" id="cgrid" tabindex="0" aria-label="Créateurs officiels, défilement automatique"></div><button class="railbtn r" type="button" aria-label="Créateurs suivants">›</button></div>
+  <div class="join">
+    <div><h3>Toi aussi, lance ton live sur Hurricane FA</h3>
+    <p>Crée ton overlay à ton nom en une minute, streame sur le serveur, et rejoins le Discord pour devenir créateur officiel.</p></div>
+    <div class="ctas" style="margin:0"><button class="cta p" type="button" id="toStudio">Créer mon overlay ↑</button><a class="cta d" href="https://discord.gg/Hurricanewrld" target="_blank" rel="noopener">Rejoindre le Discord</a></div>
+  </div>
+</section>
 
 <style>
 footer{padding:10px max(5vw,16px) 40px;text-align:center;color:var(--muted);font-size:14px}
