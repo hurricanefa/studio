@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio créateurs Hurricane FA</title>
-<meta name="claude:search" content="Studio d'overlays pour les créateurs de la communauté Hurricane FA (serveur FiveM RP). En quelques étapes : taper son pseudo, choisir Twitch ou TikTok, choisir un overlay animé parmi six, puis télécharger un pack prêt à installer, avec vidéos en boucle pour TikTok LIVE Studio. Ambiance ouragan nocturne, bleu électrique.">
+<meta name="claude:search" content="Studio d'overlays et vitrine des créateurs officiels de la communauté Hurricane FA (serveur FiveM RP). En quelques étapes : taper son pseudo, choisir Twitch ou TikTok, choisir un overlay animé parmi six, puis télécharger un pack prêt à installer, avec vidéos en boucle pour TikTok LIVE Studio. Ambiance ouragan nocturne, bleu électrique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,8 +57,53 @@ button,input{font:inherit;color:inherit}
     <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
     <h1>Studio créateurs</h1>
     <p>Ton overlay de live à ton nom, prêt en une minute. Gratuit, sans compte, pour Twitch et TikTok.</p>
+    <p style="font-size:15px"><a href="#createurs" style="color:#fff;font-weight:700">Découvre nos créateurs officiels ↓</a></p>
   </div>
 </header>
+
+
+<style>
+.crew{max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,48px) max(5vw,16px) 8px;text-align:center}
+.crew h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase}
+.crew h2 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#25f4ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crew .pitch{margin:10px auto 0;max-width:62ch;color:var(--ice);font-size:17px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
+.stat{padding:10px 18px;border-radius:14px;background:rgba(15,22,38,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font:800 26px/1 "Barlow Condensed",Impact,sans-serif;color:#fff}
+.stat span{font-size:13px;color:var(--muted)}
+.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:4px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;color:#fff;cursor:pointer;border:0;font-size:16px}
+.cta.p{background:linear-gradient(180deg,#4f8ff7,#2563eb);box-shadow:0 0 24px rgba(59,130,246,.45)}
+.cta.d{background:#5865F2;box-shadow:0 0 24px rgba(88,101,242,.45)}
+.cta:hover{transform:translateY(-2px)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;text-align:center}
+.cr{position:relative;padding:16px 10px 14px;border-radius:16px;background:rgba(15,22,38,.62);border:1px solid var(--line);backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.cr:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.6);box-shadow:0 12px 34px rgba(37,99,235,.28)}
+.av{position:relative;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;padding:3px;background:conic-gradient(from var(--r,0deg),#3b82f6,#25f4ee,#a970ff,#3b82f6);animation:ring 6s linear infinite}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--r:360deg}}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0b0f17;background:#0b0f17}
+.av .ok{position:absolute;right:2px;bottom:2px;width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(59,130,246,.9))}
+.cr b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.cr .role{display:block;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2)}
+.cr .lk{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cr .lk a{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.15)}
+.lk .twitch{background:#6441a5}.lk .tiktok{background:#111;border-color:#25f4ee}.lk .kick{background:#53fc18;color:#0b0f17}.lk .autre{background:#1f2937}
+.join{margin:28px auto 6px;max-width:760px;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(169,112,255,.22));border:1px solid rgba(96,165,250,.45);backdrop-filter:blur(8px)}
+.join h3{margin:0 0 6px;font:800 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase}
+.join p{margin:0 0 14px;color:var(--ice)}
+</style>
+<section class="crew rv" id="createurs" aria-labelledby="crewTitle">
+  <h2 id="crewTitle">Nos <em>créateurs officiels</em></h2>
+  <p class="pitch">Ils streament déjà la tempête chaque semaine. Des scènes RP folles, des communautés qui grandissent, des lives qui cartonnent : la prochaine tête ici, c'est peut-être toi.</p>
+  <div class="stats"><div class="stat"><b id="nCr">33</b><span>créateurs officiels</span></div><div class="stat"><b id="nTw">0</b><span>sur Twitch</span></div><div class="stat"><b id="nTt">0</b><span>sur TikTok</span></div></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="join">
+    <h3>Toi aussi, lance ton live sur Hurricane FA</h3>
+    <p>Crée ton overlay à ton nom en une minute, streame sur le serveur, et rejoins le Discord pour devenir créateur officiel.</p>
+    <div class="ctas" style="margin:0"><button class="cta p" type="button" id="toStudio">Créer mon overlay</button><a class="cta d" href="https://discord.gg/Hurricanewrld" target="_blank" rel="noopener">Rejoindre le Discord</a></div>
+  </div>
+</section>
 
 <style>
 .main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start}
@@ -559,6 +604,23 @@ loadPreview(); refresh();
   };
   frame();
 }
+
+/* ---------- official creators ---------- */
+{
+  const CREW = [{"n": "JK22X", "a": "img/cr/00_jk22x.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/jk22x"}]}, {"n": "BABELLE_TV", "a": "img/cr/01_babelle-tv.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/babelle_tv"}, {"p": "tiktok", "u": "https://www.tiktok.com/@babelletv/live"}]}, {"n": "SULLY", "a": "img/cr/02_sully.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/just_sullyy"}]}, {"n": "TWENTY2", "a": "img/cr/03_twenty2.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/twenty2thefrenchkid"}, {"p": "tiktok", "u": "https://www.tiktok.com/@twenty2mob/live"}]}, {"n": "TRUNKS", "a": "img/cr/04_trunks.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/trunksenpai"}, {"p": "tiktok", "u": "https://www.tiktok.com/@trunksenpai/live"}]}, {"n": "IB", "a": "img/cr/05_ib.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/ib_ttv"}, {"p": "tiktok", "u": "https://www.tiktok.com/@ib_ttv/live"}]}, {"n": "72_SNOW", "a": "img/cr/06_72-snow.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/72snow_"}]}, {"n": "Rektaa", "a": "img/cr/07_rektaa.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/rektaa944"}, {"p": "tiktok", "u": "https://www.tiktok.com/@rektaa944/live"}]}, {"n": "Mto_13", "a": "img/cr/08_mto-13.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@Qdg_mto13/live"}]}, {"n": "Shisui.", "a": "img/cr/09_shisui.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@capo.shisui/live"}]}, {"n": "MKZ", "a": "img/cr/10_mkz.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/mkz_on"}, {"p": "tiktok", "u": "https://www.tiktok.com/@mkz.on/live"}]}, {"n": "dvmskr", "a": "img/cr/11_dvmskr.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/dvmskr"}, {"p": "tiktok", "u": "https://www.tiktok.com/@dvmskr/live"}]}, {"n": "MEDZO", "a": "img/cr/12_medzo.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/medzo230"}]}, {"n": "HANA", "a": "img/cr/13_hana.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/hana_hns"}]}, {"n": "Marwane13", "a": "img/cr/14_marwane13.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@7beriz/live"}]}, {"n": "Liegeois", "a": "img/cr/15_liegeois.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/liegeois42"}]}, {"n": "Takamouns", "a": "img/cr/16_takamouns.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/takafit95"}, {"p": "tiktok", "u": "https://www.tiktok.com/@taka95bro/live"}, {"p": "kick", "u": "https://kick.com/takamura95"}]}, {"n": "𝓔𝓧𝓞", "a": "img/cr/17_c17.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/exotiquealpha69"}]}, {"n": "Fresh La Douille", "a": "img/cr/18_fresh-la-douille.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/freshladouille94200"}]}, {"n": "BIZON", "a": "img/cr/19_bizon.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/bizon_lacalle77"}, {"p": "tiktok", "u": "https://www.tiktok.com/@bizonlacalle/live"}]}, {"n": "BAROZE", "a": "img/cr/20_baroze.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/barozee"}]}, {"n": "Vinstaz", "a": "img/cr/21_vinstaz.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/vinstaz_off"}, {"p": "tiktok", "u": "https://www.tiktok.com/@Vinstaz_off/live"}]}, {"n": "GRIZZLY", "a": "img/cr/22_grizzly.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@dz213..i/live"}]}, {"n": "VESTY", "a": "img/cr/23_vesty.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/vesty_226"}, {"p": "tiktok", "u": "https://www.tiktok.com/@vesty_226/live"}]}, {"n": "SERVAL", "a": "img/cr/24_serval.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/servalxgame"}, {"p": "tiktok", "u": "https://www.tiktok.com/@servalrp/live"}]}, {"n": "virusrp", "a": "img/cr/25_virusrp.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@virusrp212/live"}]}, {"n": "SKZZ", "a": "img/cr/26_skzz.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/seiii59"}]}, {"n": "ADEUXTV", "a": "img/cr/27_adeuxtv.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/adeuxtv"}, {"p": "tiktok", "u": "https://www.tiktok.com/@clips_adeuxtv/live"}]}, {"n": "LOSSA HERE", "a": "img/cr/28_lossa-here.webp", "l": [{"p": "tiktok", "u": "https://www.tiktok.com/@here.fvm/live"}]}, {"n": "BIG MO", "a": "img/cr/29_big-mo.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/bigmo_oh06"}, {"p": "tiktok", "u": "https://www.tiktok.com/@bigmo_oh/live"}, {"p": "autre", "u": "https://www.youtube.com/@justepourdehak5080/live"}]}, {"n": "tanji78", "a": "img/cr/30_tanji78.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/tanjii78"}, {"p": "tiktok", "u": "https://www.tiktok.com/@tannjii78/live"}]}, {"n": "Kaede ♡", "a": "img/cr/31_kaede.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/kaede4real"}, {"p": "tiktok", "u": "https://www.tiktok.com/@kaede4real_/live"}]}, {"n": "𝒜𝔩𝑦.", "a": "img/cr/32_c32.webp", "l": [{"p": "twitch", "u": "https://www.twitch.tv/thebigbinkss"}, {"p": "tiktok", "u": "https://www.tiktok.com/@thebigbinkss/live"}, {"p": "kick", "u": "https://kick.com/thebigbinkss"}]}];
+  const OK = '<svg class="ok" viewBox="0 0 16 16" aria-label="Créateur officiel"><circle cx="8" cy="8" r="8" fill="#3b82f6"/><path d="M4.5 8.3l2.3 2.2 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LBL = {twitch: "Twitch", tiktok: "TikTok", kick: "Kick", autre: "Live"};
+  const safe = u => /^https:\/\//.test(u) ? u : "#";
+  const order = CREW.map((c, i) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  $("#cgrid").innerHTML = order.map(c => `<div class="cr"><div class="av"><img src="${esc(c.a)}" alt="${esc(c.n)}" loading="lazy" width="96" height="96">${OK}</div>
+    <b>${esc(c.n)}</b><span class="role">Créateur officiel</span>
+    <div class="lk">${c.l.map(l => `<a class="${esc(l.p)}" href="${esc(safe(l.u))}" target="_blank" rel="noopener">${LBL[l.p] || "Live"}</a>`).join("")}</div></div>`).join("");
+  const count = (el, n) => { let i = 0; const st = Math.max(1, Math.round(n / 30)); const t = setInterval(() => { i = Math.min(n, i + st); el.textContent = i; if (i >= n) clearInterval(t); }, 35); };
+  const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { count($("#nCr"), CREW.length); count($("#nTw"), CREW.filter(c => c.l.some(l => l.p === "twitch")).length); count($("#nTt"), CREW.filter(c => c.l.some(l => l.p === "tiktok")).length); io2.disconnect(); } }, {threshold: .3});
+  io2.observe($(".stats"));
+  $("#toStudio").addEventListener("click", () => { $("#s1").scrollIntoView({behavior: "smooth", block: "start"}); setTimeout(() => input.focus(), 600); });
+}
+
 /* ---------- reveal on scroll ---------- */
 {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
