@@ -4,169 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hurricane FA – Bannières & cadres caméra</title>
-<meta name="description" content="Choisis ta bannière ou ton cadre caméra Hurricane FA, mets ton pseudo, ta couleur et tes réseaux, et récupère ton lien pour OBS ou TikTok LIVE Studio.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Crée ta bannière, ton pop-up ou ton cadre caméra Hurricane FA à ton nom, avec ta couleur et tes réseaux, pour OBS ou TikTok LIVE Studio.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080b12;--ink:#e9eef7;--mut:#8f9bb3;--line:#1d2433;--acc:rgb(59,130,246)}
+:root{color-scheme:dark;--line:rgba(96,165,250,.22);--ink:#e7ecf5;--muted:#93a1bd;--ice:#bcd3f5;--acc:rgb(59,130,246)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#14203a,transparent),radial-gradient(900px 500px at 0% 100%,#0f1a33,transparent),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-a{color:inherit}
-@media (prefers-reduced-motion:reduce){.hd img{animation:none!important}}
-.wrapx{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
-.hd{display:flex;align-items:center;gap:16px;padding-top:22px;padding-bottom:6px}
-.hd img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 60%,transparent);animation:sp 12s linear infinite reverse;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.hd h1{margin:0;font:800 clamp(26px,5vw,42px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.01em}
-.hd p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.nav{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:8px;font-size:13.5px}
-.nav a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent}.nav a:hover{color:var(--ink);border-color:var(--acc)}
-.ctl{position:relative;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
-@media(min-width:900px){.ctl{position:sticky;top:0}}
-.ctl .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:10px}
-.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.grp>b{font-size:12px;color:var(--mut);font-weight:600;margin-right:2px}
-.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#121826;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,#121826)}
-.sw{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;background:var(--c);box-shadow:inset 0 0 0 3px #0a0d14}
-.sw[aria-pressed=true]{border-color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
-input,select{height:40px;border-radius:10px;border:1px solid var(--line);background:#121826;color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
-#ps{width:180px}#code{width:130px;text-transform:uppercase}
-.off{display:none;gap:8px;align-items:center;flex-wrap:wrap}.off.on{display:flex}
-.st{font-size:13px;font-weight:600}.st.ok{color:#4ade80}.st.bad{color:#f87171}
-details.soc{padding-bottom:10px}
-details.soc summary{cursor:pointer;font-weight:600;color:var(--acc);filter:brightness(1.4);min-height:32px;display:flex;align-items:center}
-.socg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
-.socg label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}.socg input{width:100%}
-details.soc p{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip;background:#05070d}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="wrapx hd"><img src="data:image/webp;base64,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" alt=""><div><h1>Bannières &amp; cadres caméra</h1><p id="sum">Choisis un modèle, mets ton pseudo et tes réseaux, récupère ton lien.</p></div></header>
-<nav class="wrapx nav"><a href="./">← Studio créateurs</a><a href="officiel.html">Espace créateurs officiels (série 1)</a></nav>
-<div class="ctl"><div class="wrapx">
-  <div class="row">
-    <div class="grp" id="mode"><b>Je suis</b><button class="chip" data-m="com" aria-pressed="true">Créateur communautaire</button><button class="chip" data-m="off" aria-pressed="false">Créateur officiel</button></div>
-    <div class="off" id="offbox"><select id="who" aria-label="Ton nom de créateur officiel"><option value="">Ton nom…</option></select><input id="code" placeholder="Ton code" maxlength="9" autocomplete="off" aria-label="Ton code personnel"><span class="st" id="cst"></span></div>
-    <div class="grp" id="psg"><b>Pseudo</b><input id="ps" value="" placeholder="Ton pseudo" maxlength="24" autocomplete="off"></div>
-  </div>
-  <div class="row">
-    <div class="grp" id="logos"><b>Logo</b><button class="chip" data-l="vortex" aria-pressed="true">Vortex</button><button class="chip" data-l="ancien" aria-pressed="false">Logo Hurricane FA</button></div>
-    <div class="grp" id="cols"><b>Couleur</b></div>
-    <div class="grp" id="types"><b>Style</b><button class="chip" data-t="all" aria-pressed="true">Tous</button><button class="chip" data-t="pop" aria-pressed="false">Pop-up</button><button class="chip" data-t="fix" aria-pressed="false">Fixes</button><button class="chip" data-t="cam" aria-pressed="false">Cadres caméra</button></div>
-    <div class="grp"><b>Fond</b><button class="chip" id="bgb" aria-pressed="false">Clair</button></div>
-  </div>
-  <details class="soc"><summary>Ajouter mes réseaux</summary><div class="socg" id="socg"></div><p>Ils s'ajoutent à la ligne qui tourne, après ton statut et le Discord. « Autre » sert pour un sponsor, un partenaire ou ton site.</p></details>
-</div></div>
 <style>
-main{padding-block:18px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
-.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0f141f}
-.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line)}
-.cap h2{margin:0;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.cap span.dim{color:var(--mut);font-size:12.5px;white-space:nowrap;margin-left:auto}
-.tag{margin-left:8px;font:700 11px Inter,sans-serif;color:var(--acc);filter:brightness(1.4);vertical-align:middle}
-.pick{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--acc);color:#fff;font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.scr{padding:18px 14px;display:flex;justify-content:center;background:linear-gradient(135deg,#151b24,#2a3040 55%,#1b222c)}
-.light .scr,.light .dscr{background:linear-gradient(135deg,#aeb8c2,#d8d2c2)}
+.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px);background:rgba(5,7,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(96,165,250,.22);font:600 14px Inter,system-ui,sans-serif}
+.topnav .brand{flex:none;display:flex}.topnav .brand img{height:30px;width:auto;filter:drop-shadow(0 0 8px rgba(59,130,246,.6))}
+.topnav .links{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.topnav .links::-webkit-scrollbar{display:none}
+.topnav .links a{flex:none;padding:8px 12px;border-radius:10px;color:#b9c4da;text-decoration:none;white-space:nowrap}
+.topnav .links a:hover{color:#fff;background:rgba(96,165,250,.12)}.topnav .links a[aria-current]{color:#fff;background:rgba(59,130,246,.25)}
+.topnav .dc{flex:none;padding:8px 14px;border-radius:10px;background:#5865F2;color:#fff;text-decoration:none;font-weight:800}
+@media(max-width:640px){.topnav .dc{display:none}.topnav .brand img{height:24px}}
+.pv,.side{top:62px!important}
+</style>
+<nav class="topnav" aria-label="Menu du site"><a class="brand" href="./" aria-label="Accueil"><img src="img/logo.webp" alt="Hurricane FA" width="98" height="30"></a><div class="links"><a href="./">Accueil</a><a href="bannieres.html" aria-current="page">Bannières & pop-up</a><a href="bannieres.html#cadres">Cadres caméra</a><a href="classique.html">Overlays animés</a><a href="officiel.html">Espace officiel</a></div><a class="dc" href="https://discord.gg/Hurricanewrld" target="_blank" rel="noopener">Discord</a></nav>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-5;overflow:hidden;background:radial-gradient(ellipse 60% 45% at 18% 22%,rgba(88,60,200,.32),transparent 70%),radial-gradient(ellipse 55% 50% at 85% 70%,rgba(37,99,235,.32),transparent 70%),radial-gradient(ellipse 50% 40% at 30% 90%,rgba(169,112,255,.16),transparent 70%),#05070d}
+.sky .vx{position:absolute;left:50%;top:50%;width:max(1400px,120vmax);aspect-ratio:2/1;transform:translate(-50%,-50%);background:url(img/storm.webp) center/100% 100%;mix-blend-mode:screen;opacity:.18;filter:brightness(1.4) saturate(1.3);animation:spin 180s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{padding:clamp(22px,4vw,40px) max(5vw,16px) 10px;text-align:center;display:grid;gap:10px;justify-items:center}
+.hero img{width:min(360px,76vw);height:auto;filter:drop-shadow(0 0 18px rgba(59,130,246,.7))}
+.hero h1{font-size:clamp(34px,5vw,52px);text-transform:uppercase;background:linear-gradient(90deg,#fff,#bcd3f5,#25f4ee,#bcd3f5,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.hero p{margin:0;max-width:60ch;color:var(--ice)}
+.hero nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.hero nav a{color:var(--muted)}.hero nav a:hover{color:#fff}
+</style>
+<div class="sky" aria-hidden="true"><div class="vx"></div><canvas id="stars"></canvas></div>
+<header class="hero">
+  <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
+  <h1>Bannières &amp; cadres caméra</h1>
+  <p>Choisis ton style, mets ton pseudo et tes réseaux : ta bannière tourne directement depuis un lien, sur OBS comme sur TikTok LIVE Studio.</p>
+  
+</header>
+
+<style>
+.main{max-width:1280px;margin:0 auto;padding:20px max(4vw,16px) 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:26px;align-items:start}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}}
+.step{background:rgba(15,22,38,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.step h2{font-size:clamp(24px,3vw,30px);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acc);font:800 17px Inter,sans-serif;color:#fff;box-shadow:0 0 16px color-mix(in srgb,var(--acc) 60%,transparent)}
+.step.ok .num{background:#16a34a;box-shadow:0 0 14px rgba(22,163,74,.6)}
+.sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{position:relative;display:grid;gap:3px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#0e1524;cursor:pointer;text-align:left}
+.tile b{font-size:18px}.tile span{font-size:13.5px;color:var(--muted)}
+.tile[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,#0e1524);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 28%,transparent)}
+.tile[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:800 13px/22px Inter,sans-serif;text-align:center}
+.tile .ic{height:40px;display:flex;align-items:center;margin-bottom:4px}
+.tile .ic img{max-height:40px;max-width:150px}
+.big{width:100%;height:56px;padding:0 16px;border-radius:14px;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);background:#0b0f17;font-size:22px;font-weight:800;color:#fff}
+.big::placeholder{color:#4b5a78}
+.offf{display:grid;grid-template-columns:1fr 160px;gap:10px;margin-top:12px}
+.offf select,.offf input{height:52px;border-radius:12px;border:2px solid var(--line);background:#0b0f17;padding:0 12px;font-size:17px}
+.offf input{text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:520px){.offf{grid-template-columns:1fr}}
+.cst{margin:8px 0 0;font-size:14px;font-weight:700;min-height:1.2em}.cst.ok{color:#4ade80}.cst.bad{color:#f87171}
+.who{margin-top:12px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+.sws{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;font-size:12px;color:var(--muted);width:62px}
+.sw i{width:44px;height:44px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 3px #0b0f17;border:2px solid transparent}
+.sw[aria-pressed=true] i{border-color:#fff}.sw[aria-pressed=true]{color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mod{position:relative;border:2px solid var(--line);border-radius:14px;background:#0e1524;cursor:pointer;overflow:hidden;padding:0;text-align:left}
+.mod[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 30%,transparent)}
+.mod[aria-pressed=true]::after{content:"✓";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:800 13px/22px Inter,sans-serif;text-align:center}
+.mod .th{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#151b24,#2a3040 55%,#1b222c);pointer-events:none}
+.mod .nm{display:block;padding:8px 12px;font-weight:700;font-size:14.5px}
+.mod .nm small{font-weight:600;color:var(--muted);margin-left:6px;font-size:12px}
 .fr{position:relative;flex:none}
 .fr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:transparent;color-scheme:normal}
 .camph{position:absolute;border-radius:6px;background:radial-gradient(ellipse 12% 20% at 50% 42%,#a7826c 97%,transparent 100%),radial-gradient(ellipse 28% 30% at 50% 100%,#2c3345 97%,transparent 100%),linear-gradient(#5d5550,#3e3a3a)}
 .camph.rnd{border-radius:50%}
-.note{color:var(--mut);font-size:13px;padding-bottom:40px}
+.socg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.socg label{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+.socg input{height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0f17;padding:0 12px;font-size:16px}
 </style>
-<main class="wrapx" id="grid"></main>
-<p class="wrapx note">Les bannières tournent directement depuis ton lien : rien à installer. Les pop-up apparaissent environ 9 secondes toutes les 12 secondes. Les cadres caméra ont l'intérieur transparent (le visage gris n'est qu'un exemple) et viennent avec un masque pour OBS. Le statut « Créateur officiel » s'affiche seulement avec ton code personnel.</p>
+<div class="main">
+<div>
+  <section class="step" id="s1">
+    <h2><span class="num">1</span>Qui es-tu ?</h2>
+    <p class="sub">Le statut s'affiche sur ta bannière, dans la ligne qui tourne.</p>
+    <div class="tiles" id="mode">
+      <button class="tile" data-m="com" aria-pressed="true"><b>Créateur communautaire</b><span>Ouvert à tous</span></button>
+      <button class="tile" data-m="off" aria-pressed="false"><b>Créateur officiel</b><span>Avec ton code personnel</span></button>
+    </div>
+    <div class="who" id="whoCom"><input class="big" id="ps" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ton pseudo, ex. : Nova_RP" aria-label="Ton pseudo"></div>
+    <div class="who" id="whoOff" hidden>
+      <div class="offf"><select id="who" aria-label="Ton nom"><option value="">Choisis ton nom…</option></select><input id="code" maxlength="9" autocomplete="off" placeholder="CODE" aria-label="Ton code personnel"></div>
+      <p class="cst" id="cst"></p>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <h2><span class="num">2</span>Que veux-tu ?</h2>
+    <div class="tiles" id="types">
+      <button class="tile" data-t="fix" aria-pressed="true"><b>Bannière</b><span>Toujours à l'écran, sous ta caméra ou dans un coin</span></button>
+      <button class="tile" data-t="pop" aria-pressed="false"><b>Pop-up</b><span>Apparaît quelques secondes, puis revient</span></button>
+      <button class="tile" data-t="cam" aria-pressed="false"><b>Cadre caméra</b><span>Autour de ta webcam, avec ton pseudo</span></button>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <h2><span class="num">3</span>Ton style</h2>
+    <div class="lbl">Logo</div>
+    <div class="tiles" id="logos">
+      <button class="tile" data-l="vortex" aria-pressed="true"><span class="ic"><img src="data:image/webp;base64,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" alt="" style="height:40px;border-radius:50%"></span><b>Vortex</b></button>
+      <button class="tile" data-l="ancien" aria-pressed="false"><span class="ic"><img src="img/logo.webp" alt=""></span><b>Logo Hurricane FA</b></button>
+    </div>
+    <div class="lbl">Couleur</div>
+    <div class="sws" id="cols"></div>
+  </section>
+
+  <section class="step" id="s4">
+    <h2><span class="num">4</span>Ton modèle</h2>
+    <p class="sub" id="s4sub"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="step" id="s5">
+    <h2><span class="num">5</span>Tes réseaux <small style="font:600 14px Inter,sans-serif;color:var(--muted)">facultatif</small></h2>
+    <p class="sub">Remplis seulement ceux que tu veux afficher. « Autre » sert pour un sponsor, un partenaire ou ton site.</p>
+    <div class="socg" id="socg"></div>
+  </section>
+</div>
+
 <style>
-.dlg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,10,.72);backdrop-filter:blur(4px)}
-.dlg.on{display:flex}
-.box{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;border:1px solid var(--line);background:#0d121c;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.bh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.bh h3{margin:0;font:800 26px/1 "Barlow Condensed",sans-serif;flex:1}
-.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#121826;color:var(--ink);font-size:20px;cursor:pointer}
-.dscr{padding:20px 14px;display:flex;justify-content:center;background:linear-gradient(135deg,#151b24,#2a3040 55%,#1b222c)}
-.bb{padding:16px;display:grid;gap:16px}
-.blk h4{margin:0 0 6px;font-size:15px}
-.blk p{margin:0 0 8px;color:var(--mut);font-size:13.5px}
-.lk{display:flex;gap:8px}.lk input{flex:1;font-size:13px;height:42px}
-.cp{min-height:42px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:700 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-ol{margin:6px 0 0;padding-left:20px;color:#c9d3e6;font-size:13.5px}ol li{margin:3px 0}
-.dl{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,#121826);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
-.warn{color:#fbbf24;font-size:13px;margin:0}
-code{background:#151c2a;padding:1px 6px;border-radius:5px;font-size:12.5px}
+.side{position:sticky;top:16px}
+@media(max-width:1000px){.side{position:static}}
+.pv{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(15,22,38,.85);backdrop-filter:blur(10px)}
+.pvh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pvh h3{font-size:24px;flex:1}
+.bgt{display:flex;gap:4px}
+.bgt button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#0e1524;font-size:12.5px;cursor:pointer}
+.bgt button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,#0e1524)}
+.stage{padding:22px 14px;display:flex;justify-content:center;background:linear-gradient(135deg,#151b24,#2a3040 55%,#1b222c);min-height:150px;align-items:center}
+.stage.light{background:linear-gradient(135deg,#aeb8c2,#d8d2c2)}
+.recap{padding:10px 16px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.recap b{color:var(--ink)}
+.get{padding:16px}
+.get h3{font-size:26px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:#0e1524;font-weight:700;font-size:14px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,#0e1524)}
+.pane[hidden]{display:none}
+.lk{display:flex;gap:8px}.lk input{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0f17;padding:0 10px;font-size:13px;color:#cbd5e1}
+.cp,.dl{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.dl{width:100%;min-height:52px;font-size:16px}
+.size{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#cbd5e1}ol li{margin:4px 0}
+.warn{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fcd34d;font-size:13.5px}
+.st{margin:8px 0 0;font-size:14px;font-weight:700}.st.ok{color:#4ade80}.st.bad{color:#f87171}
 </style>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box">
-  <div class="bh"><h3 id="dt"></h3><button class="x" id="close" aria-label="Fermer">×</button></div>
-  <div class="dscr" id="dscr"></div>
-  <div class="bb">
-    <p class="warn" id="dwarn" hidden></p>
-    <div class="blk"><h4>Ton lien pour OBS ou Streamlabs</h4><p id="obsize"></p><div class="lk"><input id="lobs" readonly aria-label="Lien OBS"><button class="cp" data-cp="lobs">Copier</button></div>
-      <ol><li>Dans OBS : <b>Sources › + › Navigateur</b>, nomme-la « Hurricane FA ».</li><li>Décoche « Fichier local », colle le lien dans <b>URL</b>.</li><li>Mets la largeur et la hauteur indiquées, puis place-la sur ta scène.</li><li id="camstep" hidden>Cadre caméra : ajoute le masque à ta webcam (clic droit › <b>Filtres › + › Masque d'image/mélange</b>, choisis le fichier masque du pack), puis cale la webcam dans l'ouverture.</li></ol></div>
-    <div class="blk"><h4>Ton lien pour TikTok LIVE Studio</h4><p id="ttsize"></p><div class="lk"><input id="ltt" readonly aria-label="Lien TikTok"><button class="cp" data-cp="ltt">Copier</button></div>
-      <ol><li>Dans TikTok LIVE Studio : <b>+ Ajouter une source › Lien</b>.</li><li>Colle le lien, valide, puis place et redimensionne la bannière (évite le bas de l'écran, où s'affichent les commentaires).</li></ol></div>
-    <div class="blk"><h4>Ou le pack à télécharger</h4><p>Le fichier de la bannière à ton nom, le mode d'emploi<span id="dlmask"> et le masque du cadre</span>. Pratique si tu veux l'avoir sur ton ordinateur.</p><button class="dl" id="dl">Télécharger mon pack</button><p class="st" id="dlst" style="margin-top:6px"></p></div>
+<aside class="side">
+  <div class="pv">
+    <div class="pvh"><h3>Ton aperçu</h3><div class="bgt" id="bgt"><button data-b="dark" aria-pressed="true">Fond sombre</button><button data-b="light" aria-pressed="false">Fond clair</button></div></div>
+    <div class="stage" id="stage"></div>
+    <div class="recap" id="recap"></div>
+    <div class="get">
+      <h3><span class="num">6</span>Récupère-le</h3>
+      <p class="warn" id="warn" hidden></p>
+      <div class="tabs" id="tabs"><button data-p="obs" aria-pressed="true">OBS</button><button data-p="tt" aria-pressed="false">TikTok LIVE</button><button data-p="dl" aria-pressed="false">Fichier</button></div>
+      <div class="pane" id="p-obs"><div class="lk"><input id="lobs" readonly aria-label="Lien pour OBS"><button class="cp" data-cp="lobs">Copier</button></div><p class="size" id="zobs"></p>
+        <ol><li>OBS ou Streamlabs : <b>Sources › + › Navigateur</b>.</li><li>Décoche « Fichier local » et colle le lien dans <b>URL</b>.</li><li>Mets la largeur et la hauteur indiquées, puis place-la.</li><li class="camli">Cadre caméra : prends le masque dans l'onglet « Fichier », puis sur ta webcam <b>Filtres › + › Masque d'image/mélange</b>.</li></ol></div>
+      <div class="pane" id="p-tt" hidden><div class="lk"><input id="ltt" readonly aria-label="Lien pour TikTok LIVE Studio"><button class="cp" data-cp="ltt">Copier</button></div><p class="size" id="ztt"></p>
+        <ol><li>TikTok LIVE Studio : <b>+ Ajouter une source › Lien</b>.</li><li>Colle le lien et valide.</li><li>Place-la où tu veux, en évitant le bas de l'écran (commentaires).</li></ol></div>
+      <div class="pane" id="p-dl" hidden><p class="size" style="margin:0 0 10px">Un dossier avec ta bannière à ton nom, le mode d'emploi<span class="camsp"> et le masque du cadre caméra</span>. Pratique pour l'avoir sur ton ordinateur.</p>
+        <button class="dl" id="dl">Télécharger mon pack</button><p class="st" id="dlst"></p></div>
+    </div>
   </div>
-</div></div>
+</aside>
+</div>
+
 <script>
 {
 const M = [["07a_Capsule_Vortex", "Capsule", "vortex", 320, 72, 0, [], ""], ["07b_Capsule_Logo", "Capsule", "ancien", 400, 72, 0, [], ""], ["08a_Broadcast_Vortex", "Broadcast", "vortex", 440, 96, 0, [], ""], ["08b_Broadcast_Logo", "Broadcast", "ancien", 520, 96, 0, [], ""], ["09a_Signature_Vortex", "Signature", "vortex", 400, 60, 0, [], ""], ["09b_Signature_Logo", "Signature", "ancien", 500, 60, 0, [], ""], ["10a_Verre_Vortex", "Verre", "vortex", 400, 128, 0, [], ""], ["10b_Verre_Logo", "Verre", "ancien", 400, 140, 0, [], ""], ["11a_Badge_Vortex", "Badge", "vortex", 210, 200, 0, [], ""], ["11b_Badge_Logo", "Badge", "ancien", 240, 160, 0, [], ""], ["12a_Esport_Vortex", "Esport", "vortex", 440, 92, 0, [], ""], ["12b_Esport_Logo", "Esport", "ancien", 520, 92, 0, [], ""], ["13a_Neon_Vortex", "Néon", "vortex", 360, 84, 0, [], ""], ["13b_Neon_Logo", "Néon", "ancien", 450, 84, 0, [], ""], ["14a_Bulle_Vortex", "Bulle", "vortex", 380, 80, 1, [], ""], ["14b_Bulle_Logo", "Bulle", "ancien", 460, 80, 1, [], ""], ["15a_Notif_Vortex", "Notif", "vortex", 340, 112, 1, [], ""], ["15b_Notif_Logo", "Notif", "ancien", 340, 112, 1, [], ""], ["16a_Flip_Vortex", "Flip", "vortex", 320, 84, 1, [], ""], ["16b_Flip_Logo", "Flip", "ancien", 320, 84, 1, [], ""], ["17a_Eclair_Vortex", "Éclair", "vortex", 420, 100, 1, [], ""], ["17b_Eclair_Logo", "Éclair", "ancien", 480, 100, 1, [], ""], ["18a_Onglet_Vortex", "Onglet", "vortex", 340, 84, 1, [], ""], ["18b_Onglet_Logo", "Onglet", "ancien", 430, 84, 1, [], ""], ["19a_Holo_Vortex", "Holo", "vortex", 380, 96, 0, [], ""], ["19b_Holo_Logo", "Holo", "ancien", 470, 96, 0, [], ""], ["20a_Minimal_Vortex", "Minimal", "vortex", 330, 70, 0, [], ""], ["20b_Minimal_Logo", "Minimal", "ancien", 410, 70, 0, [], ""], ["21a_HUD_Vortex", "HUD", "vortex", 370, 100, 0, [], ""], ["21b_HUD_Logo", "HUD", "ancien", 460, 100, 0, [], ""], ["22a_Cadre_Tempete_Vortex", "Cadre Tempête", "vortex", 560, 388, 0, [40, 44, 480, 270], "Masque_Cadre_Tempete.png"], ["22b_Cadre_Tempete_Logo", "Cadre Tempête", "ancien", 560, 388, 0, [40, 44, 480, 270], "Masque_Cadre_Tempete.png"], ["23a_Cadre_Blinde_Vortex", "Cadre Blindé", "vortex", 560, 368, 0, [40, 30, 480, 270], "Masque_Cadre_Blinde.png"], ["23b_Cadre_Blinde_Logo", "Cadre Blindé", "ancien", 560, 368, 0, [40, 30, 480, 270], "Masque_Cadre_Blinde.png"], ["24a_Cadre_Cristal_Vortex", "Cadre Cristal", "vortex", 560, 376, 0, [40, 32, 480, 270], "Masque_Cadre_Cristal.png"], ["24b_Cadre_Cristal_Logo", "Cadre Cristal", "ancien", 560, 376, 0, [40, 32, 480, 270], "Masque_Cadre_Cristal.png"], ["25a_Cadre_Eclair_Vortex", "Cadre Éclair", "vortex", 560, 352, 0, [40, 44, 480, 270], "Masque_Cadre_Eclair.png"], ["25b_Cadre_Eclair_Logo", "Cadre Éclair", "ancien", 560, 352, 0, [40, 44, 480, 270], "Masque_Cadre_Eclair.png"], ["26a_Cadre_Rond_Vortex", "Cadre Rond", "vortex", 340, 386, 0, [52, 42, 236, 236], "Masque_Cadre_Rond.png"], ["26b_Cadre_Rond_Logo", "Cadre Rond", "ancien", 340, 402, 0, [52, 42, 236, 236], "Masque_Cadre_Rond.png"], ["27a_Cadre_Lateral_Vortex", "Cadre Latéral", "vortex", 672, 318, 0, [24, 24, 480, 270], "Masque_Cadre_Lateral.png"], ["27b_Cadre_Lateral_Logo", "Cadre Latéral", "ancien", 672, 318, 0, [24, 24, 480, 270], "Masque_Cadre_Lateral.png"], ["28a_Cadre_Fin_Vortex", "Cadre Fin", "vortex", 520, 346, 0, [20, 20, 480, 270], "Masque_Cadre_Fin.png"], ["28b_Cadre_Fin_Logo", "Cadre Fin", "ancien", 520, 346, 0, [20, 20, 480, 270], "Masque_Cadre_Fin.png"], ["29a_Cadre_Halo_Vortex", "Cadre Halo", "vortex", 540, 362, 0, [30, 30, 480, 270], "Masque_Cadre_Halo.png"], ["29b_Cadre_Halo_Logo", "Cadre Halo", "ancien", 540, 362, 0, [30, 30, 480, 270], "Masque_Cadre_Halo.png"], ["30a_Cadre_Courant_Vortex", "Cadre Courant", "vortex", 540, 356, 0, [30, 24, 480, 270], "Masque_Cadre_Courant.png"], ["30b_Cadre_Courant_Logo", "Cadre Courant", "ancien", 540, 356, 0, [30, 24, 480, 270], "Masque_Cadre_Courant.png"], ["31a_Cadre_Degrade_Vortex", "Cadre Dégradé", "vortex", 520, 352, 0, [20, 20, 480, 270], "Masque_Cadre_Degrade.png"], ["31b_Cadre_Degrade_Logo", "Cadre Dégradé", "ancien", 520, 352, 0, [20, 20, 480, 270], "Masque_Cadre_Degrade.png"], ["32a_Cadre_Tournoi_Vortex", "Cadre Tournoi", "vortex", 520, 368, 0, [20, 16, 480, 270], "Masque_Cadre_Tournoi.png"], ["32b_Cadre_Tournoi_Logo", "Cadre Tournoi", "ancien", 520, 368, 0, [20, 16, 480, 270], "Masque_Cadre_Tournoi.png"]], T = {"bleu": ["Bleu", "rgb(59,130,246)"], "violet": ["Violet", "rgb(139,92,246)"], "rose": ["Rose", "rgb(236,72,153)"], "rouge": ["Rouge", "rgb(239,68,68)"], "or": ["Or", "rgb(245,158,11)"], "emeraude": ["Émeraude", "rgb(16,185,129)"], "glace": ["Glace", "rgb(148,163,184)"]}, NETS = [["twitch", "Twitch"], ["tiktok", "TikTok"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["snapchat", "Snapchat"], ["x", "X"], ["kick", "Kick"], ["autre", "Autre"]], PEOPLE = ["72_SNOW", "ADEUXTV", "Airks", "Aly", "BABELLE_TV", "BAROZE", "BIG MO", "BIZON", "Casawi", "Creamybxl", "Dae14z", "Drag", "dvmskr", "EXO", "Fresh La Douille", "GRIZZLY", "HANA", "IB", "JK22X", "Ju", "Kaede", "Klr93000", "Liegeois", "LOSSA HERE", "Mamad", "Marwane13", "MEDZO", "Mhz", "Mko93z", "MKZ", "Mto_13", "Neze", "Pradaa", "Rektaa", "SERVAL", "Shisui.", "Skrshop", "SKZZ", "SULLY", "Takamouns", "tanji78", "Trk", "TRUNKS", "TWENTY2", "VESTY", "Vinstaz", "virusrp", "Yuna"], CH = {"72_SNOW": "435424b7edac8473cfc7ad34c12aba5cde25b635f926280090a1392c01399ce3", "ADEUXTV": "48a28c0b54589c35b9ea0c0c763dee8933c7449c64fe54c96142e40751750d73", "Airks": "a508076736641f63ff59a99792900c186cc794c7ff525d517a9ba0c8b689ad44", "Aly": "9ebcb4792121686a060f5d42072a36fc7d5a54736042ac0aaf893fe38e02aa43", "BABELLE_TV": "a264d50af193724a6b92d6201ed51fb3ce10bd2212634a184c2f4660ca340be3", "BAROZE": "dc95b11839587e574bb2cb814b077bbe5214967c656497e62160b538ee2fcde3", "BIG MO": "60e2222aea2088a87cd0d43da0cc647b603ec927fff2ee81f4819211afd52c2a", "BIZON": "a6e500d3b55a12f78fd73cd624dc50074d7b41015d0ca0cd7fe71face89d1478", "Casawi": "346a2f9867a7d7670b2679d386ff8b1162d61d5eb4b7b2a75041a3199952599c", "Creamybxl": "21fd0d5ca9153a5900ae6c81f7db976d0faa91b66d0b95bb69ff621041ed01b6", "Dae14z": "6695e0019aa0137f6c5ee91c9e37b42f6191f488245ad3fb243ce05e5ffe93a1", "Drag": "e4a3a871c8049769e97c5c78cac4615a9ddc616ec99d95229f07113725d29fc4", "dvmskr": "4d1ea58a670cc8663a01ecf829f04b585a58d64b70373ea30f7a0df4c4768b2d", "EXO": "2a7858ff329faaf809c5cdaa93237b001dc7f1c0ba1164d67334aba71a0d5317", "Fresh La Douille": "d536b5a6ccd31e09af3ba9be5acbb62a894c66ef7dcb81e781e01762983ea078", "GRIZZLY": "647ec9e9c07b553657071ef22a347f921eddf7b9b2fd94b37b8b83f9885c639c", "HANA": "45a0c617df40f6408434c15cb32f217c17ba590c5707d2f45ccdc44c437650e8", "IB": "af9dd9ba3d737d712c42cc00c0ec6c2f43aa281bd0764fb8fcb4d6d9b0e8117c", "JK22X": "70ddc436248872eac850e16d875694c827b3c78eff55a2f3eaf271af8a1ecd4f", "Ju": "9bb3f0258a782452e16c8b8e47b79c3ce37560e0f55710bc6c67854d2aed7900", "Kaede": "97229e43481a0334613cca83e040d0db67adf8f9b08a37435508a1992c11fe48", "Klr93000": "ab0314cb90f3ea9b581e57abc3e88c85ed1ebe8eb947112267e3a788ff5f7fdb", "Liegeois": "1794a26d08f9b0926e88ea97c5df7fcfaaa2547c44c8d5b5d42e2d6f9963f335", "LOSSA HERE": "1f3dd3df07004bd21f55fa56da92007f3b8834463a16844fb172937b281369d1", "Mamad": "a056e965555002e22b9c856f1ea6445dae70d4bf7c799ab3a3a04cab21c37885", "Marwane13": "3ef7e519a649a1ab1479618375ec225f706cf9ff5683b473a4de71a924710b4c", "MEDZO": "ca69d8f79115c5902c98e1b274d7f25d26ee4bb9b072876e0dc0fd76fb10b6c2", "Mhz": "fd9ebcbc9a52f292cc86968ab525c8a6310b9f7ac53561b7f25d3f6461270d26", "Mko93z": "f40d6c432d31140759ad945d55378e6745964567216808542a5243417891a330", "MKZ": "a81716e62c45273cbb2b6f38ca9e48ebe6070014eedefdf5433882b0d1939ec7", "Mto_13": "51d6096d54e2b380007bc2545bc437e7e0ee3cd30b1029963d69c0306cce9161", "Neze": "b5439e51d0313dbdf348ee6dd943e5b045c8986bb3483adc36e09a6f4b0ed061", "Pradaa": "be46cebd2d01f0c54219a46f34262c49d9b3317dd92321582a2254647ad54c36", "Rektaa": "ae5bf01cce826714d5c14578116188540765e25579b9489ed62faf3c90e8ad94", "SERVAL": "b82dbc55709c092ea1e1371ffef388e8c9ab9649efb76715660a1e1ab18fd2ba", "Shisui.": "be346ee8bd14d5075fdec5fd5980e77ea7baa510382a83656e35adcdf33d2c78", "Skrshop": "0a2d1024b0db255655177b670c28e802fc4aecb168d4317340185f4c25eda3fd", "SKZZ": "3a0b59a2975c21ebc7c100babc4e5ad3e27ef5138cbed354d663c32a3732ef0e", "SULLY": "d9e745a68a7bb56745f1698f8a9e1759bf7e8964245ddd08bd2180035fcaf285", "Takamouns": "e3e2e376a2d316b4e8ef9691d2a8f4442bf23a510dd499820d0b8b2e9a177d1a", "tanji78": "6e7f23358310eed12be9b682cc017734741100e2bbd209229c023fb450d4192b", "Trk": "a1d3089fff464c18b589def4f7dbdba3b6f34070a319bdc97b351c992bb6d974", "TRUNKS": "de5b64a0c116d819556dab17539af97aabba90c109c8673c6e469f4106952bf6", "TWENTY2": "ffcf6268cda6a93ea4a7bdb76294f498bbd282dfdbce638b234a7cb6bbd3d766", "VESTY": "e620a81ae87cf192bed7b3b14e29b5f7582e8429355215df3e91c83c5e0b3241", "Vinstaz": "0f91c975e4d3b12e253a29836f5ada8662439f64d503629751523e398a90a82e", "virusrp": "321c6dc13119db1d32e7db6dcadbd9de26e614123e2a818ab549568ae2dbd757", "Yuna": "78a94366b4894b68f50624fd9039eafde0a92c83258cb99280184815c4370c4e"};
-const st = {mode: "com", who: "", code: "", ok: false, ps: "", logo: "vortex", col: "bleu", ty: "all", net: {}};
-try { const s = JSON.parse(localStorage.getItem("hfa-s2") || "{}"); for (const k of ["ps", "logo", "col", "ty", "net"]) if (s[k] !== undefined) st[k] = s[k]; } catch (e) {}
-const $ = s => document.querySelector(s), grid = $("#grid");
+const st = {mode: "com", who: "", code: "", ok: false, ps: "", ty: "fix", logo: "vortex", col: "bleu", sel: {}, net: {}, bg: "dark", pane: "obs"};
+try { const s = JSON.parse(localStorage.getItem("hfa-s2b") || "{}"); for (const k of ["ps", "ty", "logo", "col", "sel", "net"]) if (s[k] !== undefined) st[k] = s[k]; } catch (e) {}
+const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-$("#cols").insertAdjacentHTML("beforeend", Object.entries(T).map(([k, v]) => `<button class="sw" data-c="${k}" style="--c:${v[1]}" title="${v[0]}" aria-label="${v[0]}" aria-pressed="false"></button>`).join(""));
-$("#socg").innerHTML = NETS.map(([k, n]) => `<label><span>${k === "autre" ? "Autre (sponsor, partenaire…)" : n}</span><input data-n="${k}" placeholder="${k === "autre" ? "ex : HORUSX × FPS DOCTOR" : "pseudo"}" maxlength="${k === "autre" ? 34 : 26}" autocomplete="off"></label>`).join("");
-$("#who").insertAdjacentHTML("beforeend", PEOPLE.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
 const kind = m => m[6].length ? "cam" : m[5] ? "pop" : "fix";
-const name = () => (st.mode === "off" ? st.who : st.ps).trim().slice(0, 24) || "TonPseudo";
+const base = f => f.replace(/^(\d+)[ab]_/, "$1_").replace(/_(Vortex|Logo)$/, "");
+$("#cols").innerHTML = Object.entries(T).map(([k, v]) => `<button class="sw" data-c="${k}" style="--c:${v[1]}" aria-pressed="false"><i></i>${v[0]}</button>`).join("");
+$("#socg").innerHTML = NETS.map(([k, n]) => `<label>${k === "autre" ? "Autre" : n}<input data-n="${k}" placeholder="${k === "autre" ? "Sponsor, partenaire…" : "pseudo"}" maxlength="${k === "autre" ? 34 : 26}" autocomplete="off"></label>`).join("");
+$("#who").insertAdjacentHTML("beforeend", PEOPLE.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
+const name = () => (st.mode === "off" ? st.who : st.ps).trim().slice(0, 24);
 function params(tt) {
-  const p = new URLSearchParams({pseudo: name(), couleur: st.col});
+  const p = new URLSearchParams({pseudo: name() || "TonPseudo", couleur: st.col});
   for (const [k] of NETS) { const v = (st.net[k] || "").trim(); if (v) p.set(k, v); }
   if (st.mode === "off" && st.ok) p.set("code", st.code);
   if (tt) p.set("taille", "2");
   return p.toString();
 }
 const url = (f, tt) => new URL(`s2/v/${f}.html?${params(tt)}`, location.href).href;
-function frame(m, maxW, host) {
-  const k = Math.min(1.25, maxW / m[3]), c = m[6];
-  return `<div class="fr" style="width:${m[3] * k}px;height:${m[4] * k}px">${c.length ? `<div class="camph${c[2] === c[3] ? " rnd" : ""}" style="left:${c[0] * k}px;top:${c[1] * k}px;width:${c[2] * k}px;height:${c[3] * k}px"></div>` : ""}
-    <iframe title="${esc(m[1])}" src="s2/v/${m[0]}.html?${params(false)}" width="${m[3]}" height="${m[4]}" style="transform:scale(${k})" loading="lazy"></iframe></div>`;
+function frame(m, maxW, maxH) {
+  const k = Math.min(1.3, maxW / m[3], maxH ? maxH / m[4] : 9), c = m[6];
+  return `<div class="fr" style="width:${m[3] * k}px;height:${m[4] * k}px">${c.length ? `<div class="camph${c[2] === c[3] ? " rnd" : ""}" style="left:${c[0] * k}px;top:${c[1] * k}px;width:${c[2] * k}px;height:${c[3] * k}px"></div>` : ""}<iframe tabindex="-1" title="${esc(m[1])}" src="s2/v/${m[0]}.html?${params(false)}" width="${m[3]}" height="${m[4]}" style="transform:scale(${k})" loading="lazy"></iframe></div>`;
 }
+const list = () => M.filter(m => m[2] === st.logo && kind(m) === st.ty);
+function current() { const l = list(); return l.find(m => base(m[0]) === st.sel[st.ty]) || l[0]; }
+let lastGrid = "";
+function renderGrid() {
+  const l = list(), cur = current(), key = st.ty + st.logo + st.col + params(false);
+  if (key !== lastGrid) {
+    lastGrid = key;
+    $("#grid").innerHTML = l.map(m => `<button class="mod" data-f="${m[0]}" aria-pressed="false"><span class="th">${frame(m, 190, 112)}</span><span class="nm">${esc(m[1].replace(/^Cadre /, ""))}<small>${m[3]}×${m[4]}</small></span></button>`).join("");
+  }
+  document.querySelectorAll(".mod").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === cur[0]));
+  $("#s4sub").textContent = {fix: "Les bannières restent à l'écran.", pop: "Les pop-up apparaissent environ 9 secondes toutes les 12 secondes.", cam: "L'intérieur est transparent : on pose le cadre sur la webcam (le visage gris n'est qu'un exemple)."}[st.ty] + ` ${l.length} modèles.`;
+}
+let lastPv = "";
 function render() {
   document.documentElement.style.setProperty("--acc", T[st.col][1]);
-  document.querySelectorAll("#mode .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.mode));
-  document.querySelectorAll("#logos .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === st.logo));
+  document.querySelectorAll("#mode .tile").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.mode));
+  document.querySelectorAll("#types .tile").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.ty));
+  document.querySelectorAll("#logos .tile").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === st.logo));
   document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.col));
-  document.querySelectorAll("#types .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.ty));
-  $("#offbox").classList.toggle("on", st.mode === "off"); $("#psg").hidden = st.mode === "off";
-  const list = M.filter(m => m[2] === st.logo && (st.ty === "all" || kind(m) === st.ty));
-  $("#sum").textContent = `${list.length} modèles · ${st.logo === "vortex" ? "logo vortex" : "logo Hurricane FA"} · ${T[st.col][0]}`;
-  const w = Math.min(grid.clientWidth, 520) - 30;
-  grid.innerHTML = list.map(m => `<article class="card"><div class="cap"><h2>${esc(m[1])}${m[5] ? '<span class="tag">POP-UP</span>' : m[6].length ? '<span class="tag">CAMÉRA</span>' : ""}</h2><span class="dim">${m[3]} × ${m[4]}</span>
-    <button class="pick" data-f="${m[0]}">Choisir</button></div><div class="scr">${frame(m, Math.min(w, 470))}</div></article>`).join("");
-  try { localStorage.setItem("hfa-s2", JSON.stringify({ps: st.ps, logo: st.logo, col: st.col, ty: st.ty, net: st.net})); } catch (e) {}
+  document.querySelectorAll("#bgt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === st.bg));
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === st.pane));
+  ["obs", "tt", "dl"].forEach(p => $("#p-" + p).hidden = p !== st.pane);
+  $("#whoCom").hidden = st.mode !== "com"; $("#whoOff").hidden = st.mode !== "off";
+  $("#s1").classList.toggle("ok", st.mode === "com" ? !!st.ps.trim() : st.ok);
+  renderGrid();
+  const m = current(), pk = m[0] + params(false) + $("#stage").clientWidth;
+  if (pk !== lastPv) { lastPv = pk; $("#stage").innerHTML = frame(m, Math.min($("#stage").clientWidth - 28, 440)); }
+  $("#stage").classList.toggle("light", st.bg === "light");
+  const n = Object.values(st.net).filter(v => v && v.trim()).length;
+  $("#recap").innerHTML = `<b>${esc(m[1])}</b> · ${m[2] === "vortex" ? "vortex" : "logo Hurricane FA"} · ${esc(T[st.col][0])} · ${n ? n + " réseau" + (n > 1 ? "x" : "") : "sans réseaux"}`;
+  $("#lobs").value = url(m[0], false); $("#ltt").value = url(m[0], true);
+  $("#zobs").textContent = `Taille de la source : largeur ${m[3]}, hauteur ${m[4]}.`;
+  $("#ztt").textContent = `Taille : largeur ${m[3] * 2}, hauteur ${m[4] * 2} (version agrandie pour le vertical).`;
+  document.querySelectorAll(".camli,.camsp").forEach(e => e.hidden = !m[6].length);
+  const w = !name() ? (st.mode === "off" ? "Étape 1 : choisis ton nom et entre ton code." : "Étape 1 : écris ton pseudo.") : st.mode === "off" && !st.ok ? "Code non validé : ta bannière affichera « Créateur communautaire »." : "";
+  $("#warn").hidden = !w; $("#warn").textContent = w;
+  try { localStorage.setItem("hfa-s2b", JSON.stringify({ps: st.ps, ty: st.ty, logo: st.logo, col: st.col, sel: st.sel, net: st.net})); } catch (e) {}
 }
 async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 async function check() {
   st.who = $("#who").value; st.code = $("#code").value.trim().toUpperCase();
   st.ok = !!st.who && st.code.length >= 9 && (await sha(st.who.toUpperCase() + "|" + st.code)) === CH[st.who];
-  const c = $("#cst"); c.className = "st " + (st.code ? (st.ok ? "ok" : "bad") : "");
-  c.textContent = !st.code ? "" : !st.who ? "Choisis ton nom." : st.ok ? "Code valide ✓" : "Code incorrect pour " + st.who;
+  const c = $("#cst"); c.className = "cst " + (st.code ? (st.ok ? "ok" : "bad") : "");
+  c.textContent = !st.code ? "Ton code t'a été envoyé en message privé." : !st.who ? "Choisis d'abord ton nom." : st.ok ? "Code valide ✓ Ta bannière affichera « Créateur officiel »." : "Ce code ne correspond pas à " + st.who + ".";
   render();
 }
-let cur = null;
-function openDlg(f) {
-  cur = M.find(m => m[0] === f); if (!cur) return;
-  $("#dt").textContent = cur[1] + (cur[2] === "ancien" ? " · logo Hurricane FA" : " · vortex") + " · " + T[st.col][0];
-  $("#dscr").innerHTML = frame(cur, Math.min(innerWidth - 70, 640));
-  $("#lobs").value = url(cur[0], false); $("#ltt").value = url(cur[0], true);
-  $("#obsize").textContent = `Taille de la source : largeur ${cur[3]}, hauteur ${cur[4]}.`;
-  $("#ttsize").textContent = `Taille de la source : largeur ${cur[3] * 2}, hauteur ${cur[4] * 2} (version agrandie pour le vertical).`;
-  $("#camstep").hidden = !cur[6].length; $("#dlmask").hidden = !cur[6].length; $("#dlst").textContent = "";
-  const warn = st.mode === "off" && !st.ok ? "Code non validé : la bannière affichera « Créateur communautaire »." : !name() || name() === "TonPseudo" ? "Tu n'as pas encore mis ton pseudo en haut de la page." : "";
-  $("#dwarn").hidden = !warn; $("#dwarn").textContent = warn;
-  $("#dlg").classList.add("on"); $("#close").focus();
-}
-function closeDlg() { $("#dlg").classList.remove("on"); $("#dscr").innerHTML = ""; }
 /* ---------- minimal zip (stored) ---------- */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -191,19 +284,6 @@ function zip(files) {
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], {type: "application/zip"});
 }
 const js = s => JSON.stringify(s).replace(/</g, "\\u003c");
-async function pack() {
-  const m = cur, n = name(), safe = n.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim() || "Pseudo", enc = new TextEncoder();
-  const r = await fetch(`s2/v/${m[0]}.html`); if (!r.ok) throw new Error("html");
-  let h = await r.text();
-  h = h.replace(/const PSEUDO_PAR_DEFAUT = "[^"]*";/, `const PSEUDO_PAR_DEFAUT = ${js(n)};`)
-       .replace(/const COULEUR_PAR_DEFAUT = "[^"]*";/, `const COULEUR_PAR_DEFAUT = ${js(st.col)};`)
-       .replace(/const OFFICIEL = false;/, `const OFFICIEL = ${st.mode === "off" && st.ok};`);
-  for (const [k] of NETS) h = h.replace(new RegExp(`(\\n    ${k}: )"[^"]*",`), `$1${js((st.net[k] || "").trim())},`);
-  const root = `Hurricane FA - ${safe}/`, files = [[root + m[0] + ".html", enc.encode(h)]];
-  if (m[7]) { const mr = await fetch(`s2/masques/${m[7]}`); if (mr.ok) files.push([root + m[7], new Uint8Array(await mr.arrayBuffer())]); }
-  files.push([root + "LISEZ-MOI.txt", enc.encode(readme(m, n))]);
-  return [zip(files), `Hurricane_FA_${m[0]}_${safe.replace(/ /g, "_")}.zip`];
-}
 function readme(m, n) {
   return `HURRICANE FA – ${m[1].toUpperCase()} – ${n}
 ================================================
@@ -229,33 +309,59 @@ et modifie les lignes du haut (PSEUDO_PAR_DEFAUT, COULEUR_PAR_DEFAUT, RESEAUX).
 Discord : discord.gg/Hurricanewrld
 `;
 }
+async function pack() {
+  const m = current(), n = name() || "TonPseudo", safe = n.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim() || "Pseudo", enc = new TextEncoder();
+  const r = await fetch(`s2/v/${m[0]}.html`); if (!r.ok) throw new Error("html");
+  let h = await r.text();
+  h = h.replace(/const PSEUDO_PAR_DEFAUT = "[^"]*";/, `const PSEUDO_PAR_DEFAUT = ${js(n)};`)
+       .replace(/const COULEUR_PAR_DEFAUT = "[^"]*";/, `const COULEUR_PAR_DEFAUT = ${js(st.col)};`)
+       .replace(/const OFFICIEL = false;/, `const OFFICIEL = ${st.mode === "off" && st.ok};`);
+  for (const [k] of NETS) h = h.replace(new RegExp(`(\\n    ${k}: )"[^"]*",`), `$1${js((st.net[k] || "").trim())},`);
+  const root = `Hurricane FA - ${safe}/`, files = [[root + m[0] + ".html", enc.encode(h)]];
+  if (m[7]) { const mr = await fetch(`s2/masques/${m[7]}`); if (mr.ok) files.push([root + m[7], new Uint8Array(await mr.arrayBuffer())]); }
+  files.push([root + "LISEZ-MOI.txt", enc.encode(readme(m, n))]);
+  return [zip(files), `Hurricane_FA_${base(m[0]).replace(/^\d+_/, "")}_${safe.replace(/ /g, "_")}.zip`];
+}
 /* ---------- events ---------- */
-$("#mode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { st.mode = b.dataset.m; render(); } });
-$("#logos").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) { st.logo = b.dataset.l; render(); } });
-$("#cols").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) { st.col = b.dataset.c; render(); } });
-$("#types").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { st.ty = b.dataset.t; render(); } });
-$("#bgb").addEventListener("click", e => { const on = document.body.classList.toggle("light"); e.currentTarget.setAttribute("aria-pressed", on); });
+const on = (sel, attr, fn) => $(sel).addEventListener("click", e => { const b = e.target.closest(`[${attr}]`); if (b) { fn(b.getAttribute(attr)); render(); } });
+on("#mode", "data-m", v => st.mode = v);
+on("#types", "data-t", v => st.ty = v);
+on("#logos", "data-l", v => st.logo = v);
+on("#cols", "data-c", v => st.col = v);
+on("#bgt", "data-b", v => st.bg = v);
+on("#tabs", "data-p", v => st.pane = v);
+on("#grid", "data-f", v => st.sel[st.ty] = base(v));
 $("#who").addEventListener("change", check); $("#code").addEventListener("input", check);
-let t1; $("#ps").addEventListener("input", e => { st.ps = e.target.value.slice(0, 24); clearTimeout(t1); t1 = setTimeout(render, 600); });
-let t2; $("#socg").addEventListener("input", e => { const i = e.target.closest("input"); if (!i) return; st.net[i.dataset.n] = i.value.trim().replace(/^@/, "").slice(0, i.dataset.n === "autre" ? 34 : 26); clearTimeout(t2); t2 = setTimeout(render, 700); });
-grid.addEventListener("click", e => { const b = e.target.closest(".pick"); if (b) openDlg(b.dataset.f); });
-$("#close").addEventListener("click", closeDlg);
-$("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") closeDlg(); });
-addEventListener("keydown", e => { if (e.key === "Escape") closeDlg(); });
+let t1; $("#ps").addEventListener("input", e => { st.ps = e.target.value.slice(0, 24); clearTimeout(t1); t1 = setTimeout(render, 500); });
+let t2; $("#socg").addEventListener("input", e => { const i = e.target.closest("input"); if (!i) return; st.net[i.dataset.n] = i.value.trim().replace(/^@/, "").slice(0, i.dataset.n === "autre" ? 34 : 26); clearTimeout(t2); t2 = setTimeout(render, 600); });
 document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", async () => {
   const i = $("#" + b.dataset.cp); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); try { document.execCommand("copy"); } catch (e2) {} }
-  const t = b.textContent; b.textContent = "Copié ✓"; setTimeout(() => b.textContent = t, 1500);
+  b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1500);
 }));
 $("#dl").addEventListener("click", async () => {
   const s = $("#dlst"); s.className = "st"; s.textContent = "Préparation…";
   try { const [blob, fn] = await pack(); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(u), 60000); s.className = "st ok"; s.textContent = "Téléchargé : dézippe-le avant de l'utiliser."; }
+    setTimeout(() => URL.revokeObjectURL(u), 60000); s.className = "st ok"; s.textContent = "Téléchargé ! Dézippe-le avant de l'utiliser."; }
   catch (e) { s.className = "st bad"; s.textContent = "Ça n'a pas marché, recharge la page et réessaie."; }
 });
 $("#ps").value = st.ps;
 document.querySelectorAll("#socg input").forEach(i => { i.value = st.net[i.dataset.n] || ""; });
+const hs = () => { const h = location.hash.slice(1); if (h === "cadres") st.ty = "cam"; else if (h === "popup") st.ty = "pop"; else if (h === "bannieres") st.ty = "fix"; else if (h === "officiel") st.mode = "off";
+  document.querySelectorAll(".topnav .links a").forEach(a => { const c = a.getAttribute("href") === "bannieres.html" + (st.ty === "cam" ? "#cadres" : ""); c ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  if (h) render(); };
+addEventListener("hashchange", hs); hs();
+check();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 250); });
-render();
+}
+/* ---------- étoiles ---------- */
+{
+  const cv = document.getElementById("stars"), cx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, S = [];
+  const mk = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    S = Array.from({length: Math.round(W * H / 2800)}, () => ({x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2, t: Math.random() * 6.3, s: Math.random() * .03 + .006})); };
+  mk(); addEventListener("resize", mk);
+  const f = () => { cx.clearRect(0, 0, W, H); for (const s of S) { s.t += s.s; cx.fillStyle = `rgba(255,255,255,${(.3 + .7 * Math.abs(Math.sin(s.t))).toFixed(2)})`; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.3); cx.fill(); } if (!still) requestAnimationFrame(f); };
+  f();
 }
 </script>
 </body>

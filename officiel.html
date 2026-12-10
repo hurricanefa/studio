@@ -24,6 +24,18 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
+.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px);background:rgba(5,7,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(96,165,250,.22);font:600 14px Inter,system-ui,sans-serif}
+.topnav .brand{flex:none;display:flex}.topnav .brand img{height:30px;width:auto;filter:drop-shadow(0 0 8px rgba(59,130,246,.6))}
+.topnav .links{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.topnav .links::-webkit-scrollbar{display:none}
+.topnav .links a{flex:none;padding:8px 12px;border-radius:10px;color:#b9c4da;text-decoration:none;white-space:nowrap}
+.topnav .links a:hover{color:#fff;background:rgba(96,165,250,.12)}.topnav .links a[aria-current]{color:#fff;background:rgba(59,130,246,.25)}
+.topnav .dc{flex:none;padding:8px 14px;border-radius:10px;background:#5865F2;color:#fff;text-decoration:none;font-weight:800}
+@media(max-width:640px){.topnav .dc{display:none}.topnav .brand img{height:24px}}
+.pv,.side{top:62px!important}
+</style>
+<nav class="topnav" aria-label="Menu du site"><a class="brand" href="./" aria-label="Accueil"><img src="img/logo.webp" alt="Hurricane FA" width="98" height="30"></a><div class="links"><a href="./">Accueil</a><a href="bannieres.html">Bannières & pop-up</a><a href="bannieres.html#cadres">Cadres caméra</a><a href="classique.html">Overlays animés</a><a href="officiel.html" aria-current="page">Espace officiel</a></div><a class="dc" href="https://discord.gg/Hurricanewrld" target="_blank" rel="noopener">Discord</a></nav>
+
+<style>
 .sky{position:fixed;inset:0;z-index:-5;overflow:hidden;background:
   radial-gradient(ellipse 60% 45% at 18% 22%,rgba(88,60,200,.35),transparent 70%),
   radial-gradient(ellipse 55% 50% at 85% 70%,rgba(37,99,235,.35),transparent 70%),
@@ -57,7 +69,7 @@ button,input{font:inherit;color:inherit}
     <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
     <h1>Espace créateurs officiels</h1>
     <p>Ton pack « Créateur officiel » à ton nom, pour Twitch et TikTok. Choisis ton nom, entre ton code personnel reçu en message privé, et télécharge.</p>
-    <p style="font-size:15px"><a href="./" style="color:#fff;font-weight:700">← Retour au Studio (créateurs communautaires)</a> &nbsp;·&nbsp; <a href="bannieres.html" style="color:#fbbf24;font-weight:700">Nouveau : bannières, pop-up &amp; cadres caméra (avec ton code) →</a></p>
+    <p style="font-size:15px"><a href="./" style="color:#fff;font-weight:700">← Accueil du studio</a> &nbsp;·&nbsp; <a href="bannieres.html" style="color:#fbbf24;font-weight:700">Nouveau : bannières, pop-up &amp; cadres caméra (avec ton code) →</a></p>
   </div>
 </header>
 
