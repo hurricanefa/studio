@@ -46,7 +46,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="hero">
   <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
   <h1>Bannières &amp; cadres caméra</h1>
-  <p>Choisis ton style, mets ton pseudo et tes réseaux : ta bannière tourne directement depuis un lien, sur OBS comme sur TikTok LIVE Studio.</p>
+  <p>Choisis ton style, mets ton pseudo et tes réseaux, télécharge ton pack et installe-le dans OBS, Streamlabs ou TikTok LIVE Studio.</p>
   
 </header>
 
@@ -163,7 +163,8 @@ button,input,select{font:inherit;color:inherit}
 .pane[hidden]{display:none}
 .lk{display:flex;gap:8px}.lk input{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0f17;padding:0 10px;font-size:13px;color:#cbd5e1}
 .cp,.dl{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
-.dl{width:100%;min-height:52px;font-size:16px}
+.dl{width:100%;min-height:56px;font-size:17px}
+.lbl{font-size:13px;font-weight:700;color:var(--muted)}
 .size{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#cbd5e1}ol li{margin:4px 0}
 .warn{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fcd34d;font-size:13.5px}
@@ -177,13 +178,13 @@ ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#cbd5e1}ol li{margin:4
     <div class="get">
       <h3><span class="num">6</span>Récupère-le</h3>
       <p class="warn" id="warn" hidden></p>
-      <div class="tabs" id="tabs"><button data-p="obs" aria-pressed="true">OBS</button><button data-p="tt" aria-pressed="false">TikTok LIVE</button><button data-p="dl" aria-pressed="false">Fichier</button></div>
-      <div class="pane" id="p-obs"><div class="lk"><input id="lobs" readonly aria-label="Lien pour OBS"><button class="cp" data-cp="lobs">Copier</button></div><p class="size" id="zobs"></p>
-        <ol><li>OBS ou Streamlabs : <b>Sources › + › Navigateur</b>.</li><li>Décoche « Fichier local » et colle le lien dans <b>URL</b>.</li><li>Mets la largeur et la hauteur indiquées, puis place-la.</li><li class="camli">Cadre caméra : prends le masque dans l'onglet « Fichier », puis sur ta webcam <b>Filtres › + › Masque d'image/mélange</b>.</li></ol></div>
-      <div class="pane" id="p-tt" hidden><div class="lk"><input id="ltt" readonly aria-label="Lien pour TikTok LIVE Studio"><button class="cp" data-cp="ltt">Copier</button></div><p class="size" id="ztt"></p>
-        <ol><li>TikTok LIVE Studio : <b>+ Ajouter une source › Lien</b>.</li><li>Colle le lien et valide.</li><li>Place-la où tu veux, en évitant le bas de l'écran (commentaires).</li></ol></div>
-      <div class="pane" id="p-dl" hidden><p class="size" style="margin:0 0 10px">Un dossier avec ta bannière à ton nom, le mode d'emploi<span class="camsp"> et le masque du cadre caméra</span>. Pratique pour l'avoir sur ton ordinateur.</p>
-        <button class="dl" id="dl">Télécharger mon pack</button><p class="st" id="dlst"></p></div>
+      <button class="dl" id="dl">Télécharger mon pack</button><p class="st" id="dlst"></p>
+      <p class="size" id="zobs"></p>
+      <div class="lbl" style="margin:16px 0 8px">Comment l'installer</div>
+      <div class="tabs" id="tabs"><button data-p="obs" aria-pressed="true">OBS</button><button data-p="sl" aria-pressed="false">Streamlabs</button><button data-p="tt" aria-pressed="false">TikTok LIVE</button></div>
+      <div class="pane" id="p-obs"><ol><li><b>Dézippe</b> le pack (clic droit › Extraire tout).</li><li>OBS : <b>Sources › + › Navigateur</b>, nomme-la « Hurricane FA ».</li><li>Coche <b>Fichier local</b> et choisis le fichier <b>.html</b> du dossier.</li><li class="wh"></li><li class="camli">Cadre caméra : sur ta webcam, <b>Filtres › + › Masque d'image/mélange</b> et choisis le masque du dossier, puis cale la webcam dans l'ouverture.</li></ol></div>
+      <div class="pane" id="p-sl" hidden><ol><li><b>Dézippe</b> le pack.</li><li>Streamlabs : <b>+ › Source navigateur</b>.</li><li>Coche <b>Fichier local</b> et choisis le fichier <b>.html</b>.</li><li class="wh"></li><li class="camli">Cadre caméra : ajoute le masque du dossier à ta webcam (Filtres › Masque d'image).</li></ol></div>
+      <div class="pane" id="p-tt" hidden><ol><li>Installe la bannière dans <b>OBS</b> comme dans l'onglet OBS, sur ta scène avec ta caméra.</li><li>Dans OBS, clique sur <b>Démarrer la caméra virtuelle</b>.</li><li>Dans TikTok LIVE Studio : <b>+ Ajouter une source › Caméra › OBS Virtual Camera</b>.</li><li>Ta bannière passe en live avec ta caméra.</li></ol></div>
     </div>
   </div>
 </aside>
@@ -235,7 +236,7 @@ function render() {
   document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.col));
   document.querySelectorAll("#bgt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === st.bg));
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === st.pane));
-  ["obs", "tt", "dl"].forEach(p => $("#p-" + p).hidden = p !== st.pane);
+  ["obs", "sl", "tt"].forEach(p => $("#p-" + p).hidden = p !== st.pane);
   $("#whoCom").hidden = st.mode !== "com"; $("#whoOff").hidden = st.mode !== "off";
   $("#s1").classList.toggle("ok", st.mode === "com" ? !!st.ps.trim() : st.ok);
   renderGrid();
@@ -244,10 +245,9 @@ function render() {
   $("#stage").classList.toggle("light", st.bg === "light");
   const n = Object.values(st.net).filter(v => v && v.trim()).length;
   $("#recap").innerHTML = `<b>${esc(m[1])}</b> · ${m[2] === "vortex" ? "vortex" : "logo Hurricane FA"} · ${esc(T[st.col][0])} · ${n ? n + " réseau" + (n > 1 ? "x" : "") : "sans réseaux"}`;
-  $("#lobs").value = url(m[0], false); $("#ltt").value = url(m[0], true);
-  $("#zobs").textContent = `Taille de la source : largeur ${m[3]}, hauteur ${m[4]}.`;
-  $("#ztt").textContent = `Taille : largeur ${m[3] * 2}, hauteur ${m[4] * 2} (version agrandie pour le vertical).`;
-  document.querySelectorAll(".camli,.camsp").forEach(e => e.hidden = !m[6].length);
+  $("#zobs").textContent = `Le pack contient ta bannière à ton nom${m[6].length ? ", le masque du cadre" : ""} et le mode d'emploi.`;
+  document.querySelectorAll(".wh").forEach(e => e.innerHTML = `Largeur <b>${m[3]}</b>, hauteur <b>${m[4]}</b> (ou plus grand en gardant les proportions : elle reste centrée).`);
+  document.querySelectorAll(".camli").forEach(e => e.hidden = !m[6].length);
   const w = !name() ? (st.mode === "off" ? "Étape 1 : choisis ton nom et entre ton code." : "Étape 1 : écris ton pseudo.") : st.mode === "off" && !st.ok ? "Code non validé : ta bannière affichera « Créateur communautaire »." : "";
   $("#warn").hidden = !w; $("#warn").textContent = w;
   try { localStorage.setItem("hfa-s2b", JSON.stringify({ps: st.ps, ty: st.ty, logo: st.logo, col: st.col, sel: st.sel, net: st.net})); } catch (e) {}
@@ -288,23 +288,30 @@ function readme(m, n) {
   return `HURRICANE FA – ${m[1].toUpperCase()} – ${n}
 ================================================
 
-Le plus simple : utilise ton lien (pas besoin de ce dossier)
-  OBS / Streamlabs : ${url(m[0], false)}
-  TikTok LIVE Studio : ${url(m[0], true)}
-
-Avec le fichier de ce dossier (OBS / Streamlabs)
+OBS STUDIO
   1. Dézippe d'abord ce dossier (clic droit > Extraire tout).
-  2. OBS : Sources > + > Navigateur, nomme-la « Hurricane FA ».
+  2. Sources > + > Navigateur, nomme-la « Hurricane FA ».
   3. Coche « Fichier local » et choisis ${m[0]}.html
-  4. Largeur ${m[3]}, hauteur ${m[4]}. Place-la sur ta scène.
+  4. Largeur ${m[3]}, hauteur ${m[4]} (ou plus grand en gardant les proportions).
+  5. Place-la sur ta scène.
+
+STREAMLABS
+  + > Source navigateur > coche « Fichier local » > choisis ${m[0]}.html
+  Largeur ${m[3]}, hauteur ${m[4]}.
+
+TIKTOK LIVE STUDIO
+  1. Installe la bannière dans OBS (voir plus haut), sur la scène avec ta caméra.
+  2. Dans OBS : « Démarrer la caméra virtuelle ».
+  3. Dans TikTok LIVE Studio : + Ajouter une source > Caméra > OBS Virtual Camera.
 ${m[6].length ? `
-Cadre caméra
+CADRE CAMÉRA
   - Pose le cadre par-dessus ta webcam.
   - Sur ta webcam : clic droit > Filtres > + > Masque d'image/mélange, choisis ${m[7]}.
   - Redimensionne la webcam pour qu'elle remplisse l'ouverture du cadre.
 ` : ""}
-Changer ton pseudo, ta couleur ou tes réseaux : ouvre ${m[0]}.html avec le Bloc-notes
-et modifie les lignes du haut (PSEUDO_PAR_DEFAUT, COULEUR_PAR_DEFAUT, RESEAUX).
+CHANGER TON PSEUDO, TA COULEUR OU TES RÉSEAUX
+  Ouvre ${m[0]}.html avec le Bloc-notes et modifie les lignes du haut
+  (PSEUDO_PAR_DEFAUT, COULEUR_PAR_DEFAUT, RESEAUX), puis enregistre.
 
 Discord : discord.gg/Hurricanewrld
 `;
@@ -334,10 +341,7 @@ on("#grid", "data-f", v => st.sel[st.ty] = base(v));
 $("#who").addEventListener("change", check); $("#code").addEventListener("input", check);
 let t1; $("#ps").addEventListener("input", e => { st.ps = e.target.value.slice(0, 24); clearTimeout(t1); t1 = setTimeout(render, 500); });
 let t2; $("#socg").addEventListener("input", e => { const i = e.target.closest("input"); if (!i) return; st.net[i.dataset.n] = i.value.trim().replace(/^@/, "").slice(0, i.dataset.n === "autre" ? 34 : 26); clearTimeout(t2); t2 = setTimeout(render, 600); });
-document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", async () => {
-  const i = $("#" + b.dataset.cp); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); try { document.execCommand("copy"); } catch (e2) {} }
-  b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1500);
-}));
+
 $("#dl").addEventListener("click", async () => {
   const s = $("#dlst"); s.className = "st"; s.textContent = "Préparation…";
   try { const [blob, fn] = await pack(); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
