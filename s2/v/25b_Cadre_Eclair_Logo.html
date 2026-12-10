@@ -56,7 +56,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;-we
 
 svg.f{position:absolute;left:0;top:0;overflow:visible}
 .st{filter:var(--lf) saturate(1.2);opacity:.75}
-.pan{animation:pan 48s linear infinite}
+.pan{animation:pan 24s linear infinite}
 @keyframes pan{to{transform:translateX(-1408px)}}
 .flash{fill:rgba(var(--a2),.55);opacity:0;animation:flash 12s linear infinite}
 @keyframes flash{0%,61%,66%,100%{opacity:0}62%{opacity:.45}63%{opacity:.05}64%{opacity:.3}}
@@ -132,7 +132,7 @@ if (tk) {
     if (v) { const d = document.createElement("div"); d.className = "soc"; d.innerHTML = ICO[k][1]; const s = document.createElement("span"); s.textContent = v; d.appendChild(s); tk.appendChild(d); }
   }
   const items = [...tk.children], n = items.length;
-  const P = n <= 2 ? 6 : n <= 4 ? 12 : n <= 8 ? 24 : 36, d = P / n;   // boucle toujours de 6, 12, 24 ou 36 s
+  const P = n <= 2 ? 6 : n <= 4 ? 12 : n <= 8 ? 24 : 48, d = P / n;   // boucle toujours de 6, 12, 24 ou 48 s
   const a = (0.35 / P * 100).toFixed(3), b = ((d - 0.35) / P * 100).toFixed(3), c = (d / P * 100).toFixed(3);
   const st = document.createElement("style");
   st.textContent = `@keyframes tkx{0%{opacity:0;transform:translateY(100%)}${a}%,${b}%{opacity:1;transform:none}${c}%,100%{opacity:0;transform:translateY(-100%)}}`;

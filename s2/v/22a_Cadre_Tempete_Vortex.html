@@ -56,7 +56,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;-we
 
 svg.f{position:absolute;left:0;top:0;overflow:visible}
 .st{filter:var(--lf) saturate(1.2);opacity:.75}
-.pan{animation:pan 48s linear infinite}
+.pan{animation:pan 24s linear infinite}
 @keyframes pan{to{transform:translateX(-1552px)}}
 .flash{fill:rgba(var(--a2),.55);opacity:0;animation:flash 12s linear infinite}
 @keyframes flash{0%,61%,66%,100%{opacity:0}62%{opacity:.45}63%{opacity:.05}64%{opacity:.3}}
@@ -69,7 +69,7 @@ svg.f{position:absolute;left:0;top:0;overflow:visible}
 @keyframes runa{to{stroke-dashoffset:-1476}}
 .emb{position:absolute;left:248px;top:-2px;width:64px;height:64px;border-radius:50%;background:rgba(var(--t),.96);box-shadow:0 0 0 2px rgb(var(--a2)),0 0 14px rgba(var(--a),.7)}
 .emb .vx{position:absolute;left:6px;top:6px}
-.emb svg{position:absolute;inset:-9px;width:82px;height:82px;animation:spin 18s linear infinite}
+.emb svg{position:absolute;inset:-9px;width:82px;height:82px;animation:spin 24s linear infinite}
 .emb svg circle{fill:none;stroke:rgb(var(--a2));stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round}
 .wmp{position:absolute;left:190px;top:8px;width:180px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(var(--t),.96);box-shadow:0 0 0 2px rgb(var(--a2)),0 0 14px rgba(var(--a),.6)}
 .wmp .wm{filter:var(--lf)}
@@ -127,7 +127,7 @@ if (tk) {
     if (v) { const d = document.createElement("div"); d.className = "soc"; d.innerHTML = ICO[k][1]; const s = document.createElement("span"); s.textContent = v; d.appendChild(s); tk.appendChild(d); }
   }
   const items = [...tk.children], n = items.length;
-  const P = n <= 2 ? 6 : n <= 4 ? 12 : n <= 8 ? 24 : 36, d = P / n;   // boucle toujours de 6, 12, 24 ou 36 s
+  const P = n <= 2 ? 6 : n <= 4 ? 12 : n <= 8 ? 24 : 48, d = P / n;   // boucle toujours de 6, 12, 24 ou 48 s
   const a = (0.35 / P * 100).toFixed(3), b = ((d - 0.35) / P * 100).toFixed(3), c = (d / P * 100).toFixed(3);
   const st = document.createElement("style");
   st.textContent = `@keyframes tkx{0%{opacity:0;transform:translateY(100%)}${a}%,${b}%{opacity:1;transform:none}${c}%,100%{opacity:0;transform:translateY(-100%)}}`;
