@@ -46,7 +46,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="hero">
   <img src="img/logo.webp" alt="Hurricane FA" width="640" height="196">
   <h1>Bannières &amp; cadres caméra</h1>
-  <p>Choisis ton style, mets ton pseudo et tes réseaux. Sur OBS ou Streamlabs, télécharge ton pack ; sur TikTok LIVE Studio, copie ton lien.</p>
+  <p>Choisis ton style, mets ton pseudo et tes réseaux. Sur OBS ou Streamlabs, télécharge ton pack ; sur TikTok LIVE Studio, récupère ta vidéo à ton nom.</p>
   
 </header>
 
@@ -165,6 +165,8 @@ button,input,select{font:inherit;color:inherit}
 .lk{display:flex;gap:8px}.lk input{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:#0b0f17;padding:0 10px;font-size:13px;color:#cbd5e1}
 .cp,.dl{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
 .dl{width:100%;min-height:56px;font-size:17px}
+.dl:disabled{opacity:.6;cursor:wait}
+.bar{height:8px;border-radius:4px;background:#0b0f17;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .lbl{font-size:13px;font-weight:700;color:var(--muted)}
 .size{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#cbd5e1}ol li{margin:4px 0}
@@ -185,14 +187,16 @@ ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:#cbd5e1}ol li{margin:4
       <p class="size" id="zobs"></p></div>
       <div class="pane" id="p-obs"><ol><li><b>Dézippe</b> le pack (clic droit › Extraire tout).</li><li>OBS : <b>Sources › + › Navigateur</b>, nomme-la « Hurricane FA ».</li><li>Coche <b>Fichier local</b> et choisis le fichier <b>.html</b> du dossier.</li><li class="wh"></li><li class="camli">Cadre caméra : sur ta webcam, <b>Filtres › + › Masque d'image/mélange</b> et choisis le masque du dossier, puis cale la webcam dans l'ouverture.</li></ol></div>
       <div class="pane" id="p-sl" hidden><ol><li><b>Dézippe</b> le pack.</li><li>Streamlabs : <b>+ › Source navigateur</b>.</li><li>Coche <b>Fichier local</b> et choisis le fichier <b>.html</b>.</li><li class="wh"></li><li class="camli">Cadre caméra : ajoute le masque du dossier à ta webcam (Filtres › Masque d'image).</li></ol></div>
-      <div class="pane" id="p-tt" hidden><p class="size" style="margin:0 0 8px">Pas besoin d'OBS ni de télécharger : TikTok LIVE Studio affiche ta bannière directement depuis ce lien.</p>
-        <div class="lk"><input id="ltt" readonly aria-label="Lien pour TikTok LIVE Studio"><button class="cp" data-cp="ltt">Copier</button></div>
-        <ol><li>Copie le lien ci-dessus.</li><li>TikTok LIVE Studio : <b>+ Ajouter une source › Lien</b>, colle le lien et valide.</li><li class="whtt"></li><li>Place-la où tu veux, en évitant le bas de l'écran (commentaires).</li></ol></div>
+      <div class="pane" id="p-tt" hidden><p class="size" style="margin:0 0 10px">Pas besoin d'OBS : on fabrique ta vidéo à ton nom, qui tourne en boucle. Tu la mets directement dans TikTok LIVE Studio.</p>
+        <button class="dl" id="vid">Fabriquer ma vidéo TikTok</button>
+        <div class="bar" id="vbar" hidden><i id="vfill"></i></div><p class="st" id="vst"></p>
+        <ol><li><b>Dézippe</b> le dossier reçu (clic droit › Extraire tout).</li><li>TikTok LIVE Studio : <b>+ Ajouter une source › Média</b> (vidéo).</li><li>Choisis le fichier <b>…_transparent.webm</b> et coche <b>Boucle</b>.</li><li class="mp4li">Si un fond noir apparaît autour, prends plutôt le fichier <b>.mp4</b>.</li><li class="camli">Cadre caméra : mets ta caméra, puis la vidéo par-dessus, à la même taille.</li></ol></div>
     </div>
   </div>
 </aside>
 </div>
 
+<script src="s2/rec.js"></script>
 <script>
 {
 const M = [["07a_Capsule_Vortex", "Capsule", "vortex", 320, 72, 0, [], ""], ["07b_Capsule_Logo", "Capsule", "ancien", 400, 72, 0, [], ""], ["08a_Broadcast_Vortex", "Broadcast", "vortex", 440, 96, 0, [], ""], ["08b_Broadcast_Logo", "Broadcast", "ancien", 520, 96, 0, [], ""], ["09a_Signature_Vortex", "Signature", "vortex", 400, 60, 0, [], ""], ["09b_Signature_Logo", "Signature", "ancien", 500, 60, 0, [], ""], ["10a_Verre_Vortex", "Verre", "vortex", 400, 128, 0, [], ""], ["10b_Verre_Logo", "Verre", "ancien", 400, 140, 0, [], ""], ["11a_Badge_Vortex", "Badge", "vortex", 210, 200, 0, [], ""], ["11b_Badge_Logo", "Badge", "ancien", 240, 160, 0, [], ""], ["12a_Esport_Vortex", "Esport", "vortex", 440, 92, 0, [], ""], ["12b_Esport_Logo", "Esport", "ancien", 520, 92, 0, [], ""], ["13a_Neon_Vortex", "Néon", "vortex", 360, 84, 0, [], ""], ["13b_Neon_Logo", "Néon", "ancien", 450, 84, 0, [], ""], ["14a_Bulle_Vortex", "Bulle", "vortex", 380, 80, 1, [], ""], ["14b_Bulle_Logo", "Bulle", "ancien", 460, 80, 1, [], ""], ["15a_Notif_Vortex", "Notif", "vortex", 340, 112, 1, [], ""], ["15b_Notif_Logo", "Notif", "ancien", 340, 112, 1, [], ""], ["16a_Flip_Vortex", "Flip", "vortex", 320, 84, 1, [], ""], ["16b_Flip_Logo", "Flip", "ancien", 320, 84, 1, [], ""], ["17a_Eclair_Vortex", "Éclair", "vortex", 420, 100, 1, [], ""], ["17b_Eclair_Logo", "Éclair", "ancien", 480, 100, 1, [], ""], ["18a_Onglet_Vortex", "Onglet", "vortex", 340, 84, 1, [], ""], ["18b_Onglet_Logo", "Onglet", "ancien", 430, 84, 1, [], ""], ["19a_Holo_Vortex", "Holo", "vortex", 380, 96, 0, [], ""], ["19b_Holo_Logo", "Holo", "ancien", 470, 96, 0, [], ""], ["20a_Minimal_Vortex", "Minimal", "vortex", 330, 70, 0, [], ""], ["20b_Minimal_Logo", "Minimal", "ancien", 410, 70, 0, [], ""], ["21a_HUD_Vortex", "HUD", "vortex", 370, 100, 0, [], ""], ["21b_HUD_Logo", "HUD", "ancien", 460, 100, 0, [], ""], ["22a_Cadre_Tempete_Vortex", "Cadre Tempête", "vortex", 560, 388, 0, [40, 44, 480, 270], "Masque_Cadre_Tempete.png"], ["22b_Cadre_Tempete_Logo", "Cadre Tempête", "ancien", 560, 388, 0, [40, 44, 480, 270], "Masque_Cadre_Tempete.png"], ["23a_Cadre_Blinde_Vortex", "Cadre Blindé", "vortex", 560, 368, 0, [40, 30, 480, 270], "Masque_Cadre_Blinde.png"], ["23b_Cadre_Blinde_Logo", "Cadre Blindé", "ancien", 560, 368, 0, [40, 30, 480, 270], "Masque_Cadre_Blinde.png"], ["24a_Cadre_Cristal_Vortex", "Cadre Cristal", "vortex", 560, 376, 0, [40, 32, 480, 270], "Masque_Cadre_Cristal.png"], ["24b_Cadre_Cristal_Logo", "Cadre Cristal", "ancien", 560, 376, 0, [40, 32, 480, 270], "Masque_Cadre_Cristal.png"], ["25a_Cadre_Eclair_Vortex", "Cadre Éclair", "vortex", 560, 352, 0, [40, 44, 480, 270], "Masque_Cadre_Eclair.png"], ["25b_Cadre_Eclair_Logo", "Cadre Éclair", "ancien", 560, 352, 0, [40, 44, 480, 270], "Masque_Cadre_Eclair.png"], ["26a_Cadre_Rond_Vortex", "Cadre Rond", "vortex", 340, 386, 0, [52, 42, 236, 236], "Masque_Cadre_Rond.png"], ["26b_Cadre_Rond_Logo", "Cadre Rond", "ancien", 340, 402, 0, [52, 42, 236, 236], "Masque_Cadre_Rond.png"], ["27a_Cadre_Lateral_Vortex", "Cadre Latéral", "vortex", 672, 318, 0, [24, 24, 480, 270], "Masque_Cadre_Lateral.png"], ["27b_Cadre_Lateral_Logo", "Cadre Latéral", "ancien", 672, 318, 0, [24, 24, 480, 270], "Masque_Cadre_Lateral.png"], ["28a_Cadre_Fin_Vortex", "Cadre Fin", "vortex", 520, 346, 0, [20, 20, 480, 270], "Masque_Cadre_Fin.png"], ["28b_Cadre_Fin_Logo", "Cadre Fin", "ancien", 520, 346, 0, [20, 20, 480, 270], "Masque_Cadre_Fin.png"], ["29a_Cadre_Halo_Vortex", "Cadre Halo", "vortex", 540, 362, 0, [30, 30, 480, 270], "Masque_Cadre_Halo.png"], ["29b_Cadre_Halo_Logo", "Cadre Halo", "ancien", 540, 362, 0, [30, 30, 480, 270], "Masque_Cadre_Halo.png"], ["30a_Cadre_Courant_Vortex", "Cadre Courant", "vortex", 540, 356, 0, [30, 24, 480, 270], "Masque_Cadre_Courant.png"], ["30b_Cadre_Courant_Logo", "Cadre Courant", "ancien", 540, 356, 0, [30, 24, 480, 270], "Masque_Cadre_Courant.png"], ["31a_Cadre_Degrade_Vortex", "Cadre Dégradé", "vortex", 520, 352, 0, [20, 20, 480, 270], "Masque_Cadre_Degrade.png"], ["31b_Cadre_Degrade_Logo", "Cadre Dégradé", "ancien", 520, 352, 0, [20, 20, 480, 270], "Masque_Cadre_Degrade.png"], ["32a_Cadre_Tournoi_Vortex", "Cadre Tournoi", "vortex", 520, 368, 0, [20, 16, 480, 270], "Masque_Cadre_Tournoi.png"], ["32b_Cadre_Tournoi_Logo", "Cadre Tournoi", "ancien", 520, 368, 0, [20, 16, 480, 270], "Masque_Cadre_Tournoi.png"]], T = {"bleu": ["Bleu", "rgb(59,130,246)"], "violet": ["Violet", "rgb(139,92,246)"], "rose": ["Rose", "rgb(236,72,153)"], "rouge": ["Rouge", "rgb(239,68,68)"], "or": ["Or", "rgb(245,158,11)"], "emeraude": ["Émeraude", "rgb(16,185,129)"], "glace": ["Glace", "rgb(148,163,184)"]}, NETS = [["twitch", "Twitch"], ["tiktok", "TikTok"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["snapchat", "Snapchat"], ["x", "X"], ["kick", "Kick"], ["autre", "Autre"]], PEOPLE = ["72_SNOW", "ADEUXTV", "Airks", "Aly", "BABELLE_TV", "BAROZE", "BIG MO", "BIZON", "Casawi", "Creamybxl", "Dae14z", "Drag", "dvmskr", "EXO", "Fresh La Douille", "GRIZZLY", "HANA", "IB", "JK22X", "Ju", "Kaede", "Klr93000", "Liegeois", "LOSSA HERE", "Mamad", "Marwane13", "MEDZO", "Mhz", "Mko93z", "MKZ", "Mto_13", "Neze", "Pradaa", "Rektaa", "SERVAL", "Shisui.", "Skrshop", "SKZZ", "SULLY", "Takamouns", "tanji78", "Trk", "TRUNKS", "TWENTY2", "VESTY", "Vinstaz", "virusrp", "Yuna"], CH = {"72_SNOW": "435424b7edac8473cfc7ad34c12aba5cde25b635f926280090a1392c01399ce3", "ADEUXTV": "48a28c0b54589c35b9ea0c0c763dee8933c7449c64fe54c96142e40751750d73", "Airks": "a508076736641f63ff59a99792900c186cc794c7ff525d517a9ba0c8b689ad44", "Aly": "9ebcb4792121686a060f5d42072a36fc7d5a54736042ac0aaf893fe38e02aa43", "BABELLE_TV": "a264d50af193724a6b92d6201ed51fb3ce10bd2212634a184c2f4660ca340be3", "BAROZE": "dc95b11839587e574bb2cb814b077bbe5214967c656497e62160b538ee2fcde3", "BIG MO": "60e2222aea2088a87cd0d43da0cc647b603ec927fff2ee81f4819211afd52c2a", "BIZON": "a6e500d3b55a12f78fd73cd624dc50074d7b41015d0ca0cd7fe71face89d1478", "Casawi": "346a2f9867a7d7670b2679d386ff8b1162d61d5eb4b7b2a75041a3199952599c", "Creamybxl": "21fd0d5ca9153a5900ae6c81f7db976d0faa91b66d0b95bb69ff621041ed01b6", "Dae14z": "6695e0019aa0137f6c5ee91c9e37b42f6191f488245ad3fb243ce05e5ffe93a1", "Drag": "e4a3a871c8049769e97c5c78cac4615a9ddc616ec99d95229f07113725d29fc4", "dvmskr": "4d1ea58a670cc8663a01ecf829f04b585a58d64b70373ea30f7a0df4c4768b2d", "EXO": "2a7858ff329faaf809c5cdaa93237b001dc7f1c0ba1164d67334aba71a0d5317", "Fresh La Douille": "d536b5a6ccd31e09af3ba9be5acbb62a894c66ef7dcb81e781e01762983ea078", "GRIZZLY": "647ec9e9c07b553657071ef22a347f921eddf7b9b2fd94b37b8b83f9885c639c", "HANA": "45a0c617df40f6408434c15cb32f217c17ba590c5707d2f45ccdc44c437650e8", "IB": "af9dd9ba3d737d712c42cc00c0ec6c2f43aa281bd0764fb8fcb4d6d9b0e8117c", "JK22X": "70ddc436248872eac850e16d875694c827b3c78eff55a2f3eaf271af8a1ecd4f", "Ju": "9bb3f0258a782452e16c8b8e47b79c3ce37560e0f55710bc6c67854d2aed7900", "Kaede": "97229e43481a0334613cca83e040d0db67adf8f9b08a37435508a1992c11fe48", "Klr93000": "ab0314cb90f3ea9b581e57abc3e88c85ed1ebe8eb947112267e3a788ff5f7fdb", "Liegeois": "1794a26d08f9b0926e88ea97c5df7fcfaaa2547c44c8d5b5d42e2d6f9963f335", "LOSSA HERE": "1f3dd3df07004bd21f55fa56da92007f3b8834463a16844fb172937b281369d1", "Mamad": "a056e965555002e22b9c856f1ea6445dae70d4bf7c799ab3a3a04cab21c37885", "Marwane13": "3ef7e519a649a1ab1479618375ec225f706cf9ff5683b473a4de71a924710b4c", "MEDZO": "ca69d8f79115c5902c98e1b274d7f25d26ee4bb9b072876e0dc0fd76fb10b6c2", "Mhz": "fd9ebcbc9a52f292cc86968ab525c8a6310b9f7ac53561b7f25d3f6461270d26", "Mko93z": "f40d6c432d31140759ad945d55378e6745964567216808542a5243417891a330", "MKZ": "a81716e62c45273cbb2b6f38ca9e48ebe6070014eedefdf5433882b0d1939ec7", "Mto_13": "51d6096d54e2b380007bc2545bc437e7e0ee3cd30b1029963d69c0306cce9161", "Neze": "b5439e51d0313dbdf348ee6dd943e5b045c8986bb3483adc36e09a6f4b0ed061", "Pradaa": "be46cebd2d01f0c54219a46f34262c49d9b3317dd92321582a2254647ad54c36", "Rektaa": "ae5bf01cce826714d5c14578116188540765e25579b9489ed62faf3c90e8ad94", "SERVAL": "b82dbc55709c092ea1e1371ffef388e8c9ab9649efb76715660a1e1ab18fd2ba", "Shisui.": "be346ee8bd14d5075fdec5fd5980e77ea7baa510382a83656e35adcdf33d2c78", "Skrshop": "0a2d1024b0db255655177b670c28e802fc4aecb168d4317340185f4c25eda3fd", "SKZZ": "3a0b59a2975c21ebc7c100babc4e5ad3e27ef5138cbed354d663c32a3732ef0e", "SULLY": "d9e745a68a7bb56745f1698f8a9e1759bf7e8964245ddd08bd2180035fcaf285", "Takamouns": "e3e2e376a2d316b4e8ef9691d2a8f4442bf23a510dd499820d0b8b2e9a177d1a", "tanji78": "6e7f23358310eed12be9b682cc017734741100e2bbd209229c023fb450d4192b", "Trk": "a1d3089fff464c18b589def4f7dbdba3b6f34070a319bdc97b351c992bb6d974", "TRUNKS": "de5b64a0c116d819556dab17539af97aabba90c109c8673c6e469f4106952bf6", "TWENTY2": "ffcf6268cda6a93ea4a7bdb76294f498bbd282dfdbce638b234a7cb6bbd3d766", "VESTY": "e620a81ae87cf192bed7b3b14e29b5f7582e8429355215df3e91c83c5e0b3241", "Vinstaz": "0f91c975e4d3b12e253a29836f5ada8662439f64d503629751523e398a90a82e", "virusrp": "321c6dc13119db1d32e7db6dcadbd9de26e614123e2a818ab549568ae2dbd757", "Yuna": "78a94366b4894b68f50624fd9039eafde0a92c83258cb99280184815c4370c4e"};
@@ -251,8 +255,7 @@ function render() {
   $("#zobs").textContent = `Le pack contient ta bannière à ton nom${m[6].length ? ", le masque du cadre" : ""} et le mode d'emploi.`;
   document.querySelectorAll(".wh").forEach(e => e.innerHTML = `Largeur <b>${m[3]}</b>, hauteur <b>${m[4]}</b> (ou plus grand en gardant les proportions : elle reste centrée).`);
   document.querySelectorAll(".camli").forEach(e => e.hidden = !m[6].length);
-  $("#ltt").value = url(m[0], false);
-  document.querySelector(".whtt").innerHTML = m[6].length ? `Cadre caméra : mets ta caméra dans TikTok LIVE Studio, puis la source Lien par-dessus, à la même taille.` : `Taille conseillée : <b>${m[3] * 2} × ${m[4] * 2}</b>. Tu peux l'agrandir ou la réduire : elle reste centrée et nette.`;
+  document.querySelectorAll(".mp4li").forEach(e => e.hidden = !!m[6].length);
   const w = !name() ? (st.mode === "off" ? "Étape 1 : choisis ton nom et entre ton code." : "Étape 1 : écris ton pseudo.") : st.mode === "off" && !st.ok ? "Code non validé : ta bannière affichera « Créateur communautaire »." : "";
   $("#warn").hidden = !w; $("#warn").textContent = w;
   try { localStorage.setItem("hfa-s2b", JSON.stringify({ps: st.ps, ty: st.ty, logo: st.logo, col: st.col, sel: st.sel, net: st.net})); } catch (e) {}
@@ -305,10 +308,8 @@ STREAMLABS
   Largeur ${m[3]}, hauteur ${m[4]}.
 
 TIKTOK LIVE STUDIO (sans OBS)
-  1. + Ajouter une source > Lien.
-  2. Colle ce lien et valide :
-     ${url(m[0], false)}
-  3. Place-la où tu veux (elle reste centrée si tu la redimensionnes).
+  Sur le site, onglet « TikTok LIVE Studio » : « Fabriquer ma vidéo TikTok ».
+  Tu reçois une vidéo à ton nom à mettre en source Média, en boucle.
 ${m[6].length ? `
 CADRE CAMÉRA
   - Pose le cadre par-dessus ta webcam.
@@ -352,6 +353,38 @@ document.querySelectorAll(".cp").forEach(b => b.addEventListener("click", async 
   const i = $("#" + b.dataset.cp); try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); try { document.execCommand("copy"); } catch (e2) {} }
   b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1500);
 }));
+function readmeTT(m, n, secs, mp4) {
+  return `HURRICANE FA – ${m[1].toUpperCase()} – ${n} – TIKTOK LIVE STUDIO
+================================================
+
+1. Dézippe d'abord ce dossier (clic droit > Extraire tout).
+2. Dans TikTok LIVE Studio : + Ajouter une source > Média (vidéo).
+3. Choisis ${base(m[0]).replace(/^\d+_/, "")}_transparent.webm et coche « Boucle ».
+${mp4 ? `4. Si un fond noir apparaît autour, prends plutôt ${base(m[0]).replace(/^\d+_/, "")}.mp4\n` : ""}${m[6].length ? `
+Cadre caméra : mets ta caméra, puis la vidéo par-dessus, à la même taille.
+` : ""}
+La vidéo dure ${secs} secondes et tourne en boucle sans coupure.
+Évite le bas de l'écran (commentaires) et le bord droit (boutons).
+
+Discord : discord.gg/Hurricanewrld
+`;
+}
+$("#vid").addEventListener("click", async () => {
+  const s = $("#vst"), btn = $("#vid"), m = current(), n = name() || "TonPseudo", safe = n.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim() || "Pseudo";
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) { s.className = "st bad"; s.textContent = "Ouvre cette page dans Chrome ou Edge sur ordinateur pour fabriquer la vidéo."; return; }
+  btn.disabled = true; $("#vbar").hidden = false; $("#vfill").style.width = "0%"; s.className = "st"; s.textContent = "Fabrication… reste sur cette page, ça prend environ une minute.";
+  try {
+    const o = await HFAREC.make(`s2/v/${m[0]}.html?${params(false)}`, m[3], m[4], {mp4: !m[6].length, onProg: (p, ph) => { $("#vfill").style.width = Math.round(p * 100) + "%"; s.textContent = (ph === "rec" ? "Enregistrement de la vidéo… " : "Fabrication des images… ") + Math.round(p * 100) + " %"; }});
+    const nm = base(m[0]).replace(/^\d+_/, ""), root = `Hurricane FA TikTok - ${safe}/`, enc = new TextEncoder();
+    const files = [[root + nm + "_transparent.webm", new Uint8Array(await o.webm.arrayBuffer())]];
+    if (o.mp4) files.push([root + nm + ".mp4", new Uint8Array(await o.mp4.arrayBuffer())]);
+    files.push([root + "LISEZ-MOI.txt", enc.encode(readmeTT(m, n, o.seconds, !!o.mp4))]);
+    const u = URL.createObjectURL(zip(files)), a = document.createElement("a"); a.href = u; a.download = `Hurricane_FA_TikTok_${nm}_${safe.replace(/ /g, "_")}.zip`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+    s.className = "st ok"; s.textContent = "Ta vidéo est téléchargée ! Dézippe-la, puis suis les étapes ci-dessous.";
+  } catch (e) { s.className = "st bad"; s.textContent = "Ça n'a pas marché. Recharge la page et réessaie, dans Chrome ou Edge sur ordinateur."; }
+  btn.disabled = false;
+});
 $("#dl").addEventListener("click", async () => {
   const s = $("#dlst"); s.className = "st"; s.textContent = "Préparation…";
   try { const [blob, fn] = await pack(); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
